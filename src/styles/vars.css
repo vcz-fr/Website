@@ -1,0 +1,17 @@
+/* Each colour is given for the light and dark schemes; the browser picks one from the visitor's system setting.
+   color-scheme also switches form controls, scrollbars and pickers to the matching scheme. */
+:root {
+    color-scheme: light dark;
+
+    --bg-color: light-dark(#ddd, #333);
+    --card-color: light-dark(#fff, #222);
+    --card-accent: light-dark(#bbb, #000);
+    --text-color: light-dark(#000, #eee);
+    --text-accent: light-dark(#809, #e6f);
+
+    --bg-zone-a: light-dark(#fdd, #e33);
+    --bg-zone-b: light-dark(#ddf, #66f);
+    --bg-success: light-dark(#dfd, #4a4);
+
+    --indicator-error: #ff2828;
+}

@@ -1,0 +1,16 @@
+@font-face {
+    font-family: text;
+    src: url("/assets/font/text.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: icon;
+    src: url("/assets/font/icon.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: blog;
+    src: url("/assets/font/blog.woff2") format("woff2");
+    font-display: swap;
+}

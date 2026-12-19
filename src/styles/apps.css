@@ -1,4 +1,4 @@
-// Status line of an app: notices, and errors in red
+/* Status line of an app: notices, and errors in red */
 .app-status {
     &:empty {
         display: none;
@@ -9,7 +9,7 @@
     }
 }
 
-// Anagram
+/* Anagram */
 
 .anagram {
     .a {
@@ -24,14 +24,12 @@
         background: var(--bg-success);
     }
 
-    // The site's inputs are full-width; a checkbox sits before its label instead
     .option {
         display: flex;
         align-items: center;
         gap: 0.5rem;
 
         input {
-            width: auto;
             margin: 0;
         }
     }

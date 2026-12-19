@@ -1,0 +1,89 @@
+/* Code blocks: Rouge's token classes (see src/lib/markdown/rouge.ts), grouped by colour */
+pre.highlight {
+    padding: 1rem;
+}
+
+.highlight {
+    color: #faf6e4;
+    background-color: #122b3b;
+
+    table td {
+        padding: 5px;
+    }
+
+    table pre {
+        margin: 0;
+    }
+
+    /* Comments */
+    :is(.c, .ch, .cd, .cm, .cpf, .c1, .cs) {
+        color: #6c8b9f;
+    }
+
+    /* Keywords */
+    :is(.k, .kd, .kv, .sa) {
+        color: #f6dd62;
+    }
+
+    :is(.kn, .kp, .kr, .gh, .gu, .nl, .nt) {
+        color: #ffb000;
+    }
+
+    :is(.kc, .m, .mb, .mf, .mh, .mi, .il, .mo, .mx, .ld, .ss) {
+        color: #f696db;
+    }
+
+    :is(.cp, .gi, .kt, .no, .nc, .nd, .nn, .bp, .ne) {
+        color: #b2fd6d;
+    }
+
+    /* Operators, punctuation, escapes and interpolation */
+    :is(.o, .ow, .p, .pi, .se, .sc, .si) {
+        color: #4df4ff;
+    }
+
+    /* Strings */
+    :is(.s, .sb, .dl, .sd, .s2, .sh, .sx, .sr, .s1) {
+        color: #fff0a6;
+    }
+
+    /* Names and prompts */
+    :is(.gp, .nf, .fm, .py, .na, .nv, .vc, .vg, .vi, .vm) {
+        color: #a8e1fe;
+    }
+
+    .ni {
+        color: #999;
+    }
+
+    :is(.w, .go) {
+        color: #bbb;
+    }
+
+    /* Errors, diffs and generic output */
+    :is(.gr, .gd) {
+        color: #c00;
+    }
+
+    .err {
+        color: #fefeec;
+        background-color: #c00;
+    }
+
+    :is(.gl, .gt) {
+        color: #dee5e7;
+        background-color: #4e5d62;
+    }
+
+    :is(.c, .ch, .cd, .cm, .cpf, .c1, .cs, .gr, .ge) {
+        font-style: italic;
+    }
+
+    :is(
+            .gp, .cp, .gr, .k, .kd, .kv, .o, .ow, .gs, .kc, .kn, .kp, .kr, .gh, .gu, .kt, .no, .nc, .nd, .nn, .bp,
+            .ne, .nl, .nt, .m, .mb, .mf, .mh, .mi, .il, .mo, .mx, .ld, .ss, .s, .sb, .dl, .sd, .s2, .sh, .sx, .sr,
+            .s1, .sa, .se, .sc, .si, .nb, .ni, .nv, .vc, .vg, .vi, .vm
+        ) {
+        font-weight: bold;
+    }
+}

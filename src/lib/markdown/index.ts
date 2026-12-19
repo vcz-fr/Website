@@ -1,5 +1,6 @@
 import { createMarkdownProcessor, unified } from "@astrojs/markdown-remark";
 import remarkSmartypants from "remark-smartypants";
+import { rehypeImages } from "./images";
 import { rehypeKramdown, remarkKramdownIal } from "./plugins";
 
 // Smart punctuation runs after the IAL plugin, otherwise `{:rel="nofollow"}` gets curly quotes.
@@ -8,7 +9,7 @@ const options = {
     gfm: true,
     smartypants: false,
     remarkPlugins: [remarkKramdownIal, [remarkSmartypants, { backticks: false, dashes: "oldschool", ellipses: true }]],
-    rehypePlugins: [rehypeKramdown],
+    rehypePlugins: [rehypeKramdown, rehypeImages],
 } as const;
 
 export const markdownProcessor = unified(options as Parameters<typeof unified>[0]);

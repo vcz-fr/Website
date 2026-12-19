@@ -1,5 +1,5 @@
 // Minimal port of Rouge's RegexLexer semantics, so code blocks keep the Pygments-style short classes
-// (`.highlight .k`, `.s2`, ...) that src/styles/code.scss targets. Only the lexers this site uses are ported;
+// (`.highlight .k`, `.s2`, ...) that src/styles/code.css targets. Only the lexers this site uses are ported;
 // any other language falls back to plain text, like Rouge does for unknown languages.
 
 type Next = string | string[]; // state to push, "#pop", or a sequence of both

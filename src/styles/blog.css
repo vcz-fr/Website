@@ -23,16 +23,20 @@
         color: #bbb;
         border: none;
         border-bottom: solid 2px;
+        /* Browsers clip the content of <hr> by default, which hid the § */
+        overflow: visible;
 
         &::before {
             content: "§";
-            background: white;
+            background: var(--card-color);
             padding: 5px;
         }
     }
 
     img {
         max-width: 80%;
+        /* Images carry their width and height: this keeps their ratio when max-width shrinks them */
+        height: auto;
         display: block;
         margin: auto;
     }
