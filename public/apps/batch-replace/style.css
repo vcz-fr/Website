@@ -48,6 +48,23 @@ header {
     background: white;
     padding: var(--pad-v) var(--pad-h) 0 var(--pad-h);
     border-bottom: 1px solid var(--border);
+    /* Last resort when even compact tabs do not fit: they scroll sideways instead of being cut off */
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+/* Narrow screens: tighter tabs, so that all four fit on a phone */
+@media (max-width: 480px) {
+    .nav-tabs {
+        gap: 0.25rem;
+        padding-inline: var(--pad-v);
+    }
+
+    /* Scoped to the tab bar so that it wins over the base .tab-btn rule, which comes later */
+    .nav-tabs .tab-btn {
+        padding-inline: 0.75rem;
+        white-space: nowrap;
+    }
 }
 
 .tab-btn {
@@ -165,6 +182,52 @@ textarea#input-labels {
     margin-bottom: var(--pad-h);
 }
 
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--pad-v) var(--pad-h);
+    margin-bottom: var(--pad-v);
+
+    h3 {
+        margin: 0;
+    }
+}
+
+#view-rules > .section-header {
+    margin-bottom: var(--pad-h);
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--pad-v);
+}
+
+.section-title {
+    margin-top: 0;
+    margin-bottom: var(--pad-h);
+}
+
+.section-hint {
+    color: #64748b;
+    margin-top: 0;
+}
+
+label[for="setting-max-length"] {
+    flex: 1;
+}
+
+#setting-max-length {
+    width: 80px;
+}
+
+#rules-container {
+    overflow-y: auto;
+    flex: 1;
+    padding-bottom: var(--pad-h);
+}
+
 .rule-row {
     display: flex;
     gap: var(--pad-h);
@@ -175,9 +238,128 @@ textarea#input-labels {
     border: 1px solid var(--border);
     border-radius: var(--radius);
 
-    input {
-        flex: 1;
+    /* Text fields share what is left; without min-width they keep their default width and push the row's buttons out */
+    input[type="text"] {
+        flex: 1 1 0;
+        min-width: 0;
     }
+
+    /* A disabled rule stays editable, but reads as out of play */
+    &:has(.rule-enabled:not(:checked)) :is(.input-match, .input-replace, .rule-matches) {
+        opacity: 0.5;
+    }
+}
+
+/* Narrow screens: controls on the first line, each field on a line of its own below */
+@media (max-width: 480px) {
+    .rule-row {
+        flex-wrap: wrap;
+        row-gap: var(--pad-v);
+
+        input[type="text"] {
+            flex-basis: 100%;
+            order: 1;
+        }
+
+        .rule-matches {
+            margin-left: auto;
+        }
+    }
+}
+
+.drag-handle {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 0.25rem;
+    margin-left: calc(var(--pad-h) * -0.5);
+    color: #94a3b8;
+    fill: currentColor;
+    cursor: grab;
+    touch-action: none; /* The handle drags instead of scrolling on touch screens */
+
+    &:hover {
+        color: var(--text);
+    }
+}
+
+/* While a rule is dragged: its old slot shows as a skeleton, a copy follows the pointer, and a line marks the drop */
+.rule-row.is-drag-source {
+    background: #f8fafc;
+    border-style: dashed;
+
+    > * {
+        visibility: hidden;
+        transition: none; /* Buttons transition "all", which would delay hiding them */
+    }
+
+    > .input-match,
+    > .input-replace {
+        visibility: visible;
+        color: transparent;
+        background: #e2e8f0;
+        border-color: transparent;
+        pointer-events: none;
+
+        &::placeholder {
+            color: transparent;
+        }
+    }
+}
+
+.rule-row.drag-ghost {
+    position: fixed;
+    z-index: 100;
+    margin: 0;
+    pointer-events: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--accent);
+    opacity: 0.95;
+
+    .drag-handle {
+        cursor: grabbing;
+        color: var(--text);
+    }
+}
+
+/* Drawn above the dragged copy, which would otherwise cover it */
+.drop-line {
+    position: fixed;
+    z-index: 101;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 3px;
+    background: var(--primary);
+    pointer-events: none;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--primary);
+    }
+    &::before {
+        left: -4px;
+    }
+    &::after {
+        right: -4px;
+    }
+}
+
+body.is-dragging-rule {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.rule-enabled {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--primary);
+    cursor: pointer;
 }
 
 .settings-form {
@@ -204,40 +386,67 @@ textarea#input-labels {
     border: 1px solid var(--border);
     border-radius: var(--radius);
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
+    /* Header and rows share the same fixed tracks, so that separate grids line up as columns */
+    .output-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 5rem;
     }
 
-    th {
+    .output-header {
         background: #f8fafc;
-        padding: var(--pad-v) var(--pad-h);
-        text-align: left;
         position: sticky;
         top: 0;
         border-bottom: 1px solid var(--border);
         box-shadow: 0 1px 0 var(--border);
         z-index: 10;
+        font-weight: bold;
+        align-items: center; /* The Length title, without a button, centred on the button rows */
+
+        > div {
+            padding: var(--pad-v) var(--pad-h);
+        }
     }
 
     .th-content {
         display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
         justify-content: space-between;
         align-items: center;
     }
 
-    td {
-        padding: var(--pad-v) var(--pad-h);
-        border-bottom: 1px solid var(--border);
-        border-right: 1px solid var(--border);
-        vertical-align: top;
-        width: 50%;
-        font-family: monospace;
-        white-space: pre-wrap;
+    /* Off-screen blocks of rows skip layout and paint; the browser's find still searches and reveals them */
+    .output-block {
+        content-visibility: auto;
+    }
 
-        &:last-child {
-            border-right: none;
+    .output-row {
+        border-bottom: 1px solid var(--border);
+
+        > div {
+            padding: var(--pad-v) var(--pad-h);
+            border-right: 1px solid var(--border);
+            font-family: monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+            &:last-child {
+                border-right: none;
+            }
         }
+    }
+
+    .th-length,
+    .td-length {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .table-empty {
+        text-align: center;
+        color: #94a3b8;
+        padding: 40px;
+        font-family: sans-serif;
     }
 
     .length-ok {
@@ -248,4 +457,62 @@ textarea#input-labels {
         color: var(--danger-color);
         font-weight: bold;
     }
+}
+
+.rules-help {
+    color: #64748b;
+    margin: 0 0 var(--pad-h);
+}
+
+.rules-help code,
+.settings-row code {
+    background: #f1f5f9;
+    padding: 0 0.2em;
+    border-radius: var(--radius);
+}
+
+.rule-row input.invalid {
+    border-color: var(--danger-color);
+    outline-color: var(--danger-color);
+    background-color: color-mix(in srgb, var(--danger-color) 6%, white);
+}
+
+.rule-matches {
+    min-width: 6.5em;
+    color: #64748b;
+    font-size: 0.875rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.message-dialog {
+    margin: auto;
+    width: min(28rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    color: var(--text);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+}
+
+.message-text {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    margin: 0 0 1.25rem;
+}
+
+.message-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--pad-v);
+}
+
+/* Buttons set their own display, which would otherwise override the hidden attribute */
+[hidden] {
+    display: none !important;
 }

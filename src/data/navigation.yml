@@ -63,7 +63,7 @@ apps:
   - name: batch
     url: /apps/batch-replace
     text: Batch
-    icon:
+    icon: "&#xf0ec;"
 
   - name: wed
     url: /apps/wed
