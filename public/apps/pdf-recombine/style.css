@@ -102,9 +102,61 @@ body {
     font-size: 0.875rem;
 }
 
-.uppy-wrapper {
+.drop-zone {
     width: 100%;
     max-width: 48rem;
+    height: 25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background-color: var(--bg-panel);
+    border: 2px dashed var(--border-color);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-active {
+    border-color: var(--primary);
+}
+
+.drop-zone:focus-within {
+    outline: 2px solid var(--ring-color);
+    outline-offset: 2px;
+}
+
+.drop-zone-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--text-muted);
+}
+
+.drop-zone-title {
+    font-size: 1.125rem;
+}
+
+.drop-zone-link {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.drop-zone-note {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* Hidden but still focusable, so the picker opens from the keyboard */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .sidebar {
@@ -242,6 +294,41 @@ body {
     gap: 0.25rem;
 }
 
+.btn-add-selected {
+    background-color: var(--bg-panel);
+    color: var(--primary);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.btn-add-selected:hover:not(:disabled) {
+    border-color: var(--primary);
+}
+
+.btn-add-selected:disabled {
+    color: var(--text-muted);
+    cursor: default;
+    opacity: 0.6;
+}
+
+.btn-add-selected svg {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+.thumbnail-container:focus-visible {
+    /* Dashed and dark, so focus never reads as the solid purple selection ring */
+    outline: 2px dashed var(--text-main);
+    outline-offset: 3px;
+}
+
 .btn-action-group {
     background-color: #fee2e2;
     color: #b91c1c;
@@ -354,6 +441,7 @@ body {
     padding: 0.5rem;
     overflow-y: auto;
     display: grid;
+    grid-template-columns: repeat(var(--columns, 6), minmax(0, 1fr));
     gap: 0.5rem;
     align-content: start;
     align-items: start;
@@ -365,8 +453,10 @@ body {
     background-color: var(--bg-panel);
     border-radius: 0.25rem;
     border: 2px solid var(--border-color);
-    transition: transform 0.1s, box-shadow 0.1s;
-    height: fit-content;
+    /* The inline aspect-ratio then matches the page exactly */
+    box-sizing: content-box;
+    /* Off-screen thumbnails skip layout and paint */
+    content-visibility: auto;
 }
 
 .thumbnail-container:hover {
@@ -384,24 +474,13 @@ body {
     transform: scale(0.95);
 }
 
-.thumbnail-container.drag-over-before::before,
-.thumbnail-container.drag-over-after::after {
-    content: '';
-    position: absolute;
-    top: -4px;
-    bottom: -4px;
-    width: 4px;
-    background-color: var(--primary);
-    z-index: 10;
-    border-radius: 2px;
+/* Drop markers are the element's own shadow: content-visibility's paint containment clips children outside the box */
+.thumbnail-container.drag-over-before {
+    box-shadow: -6px 0 0 0 var(--primary);
 }
 
-.thumbnail-container.drag-over-before::before {
-    left: -4px;
-}
-
-.thumbnail-container.drag-over-after::after {
-    right: -4px;
+.thumbnail-container.drag-over-after {
+    box-shadow: 6px 0 0 0 var(--primary);
 }
 
 .thumbnail-canvas {
@@ -416,8 +495,7 @@ body {
     position: absolute;
     bottom: 0.25rem;
     right: 0.25rem;
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
+    background-color: rgba(0, 0, 0, 0.7);
     color: white;
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
@@ -458,15 +536,78 @@ body {
 }
 
 .overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(4px);
-    z-index: 50;
-    display: flex;
+    border: none;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+
+.overlay[open] {
+    display: flex;
+}
+
+.overlay::backdrop {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.message-dialog {
+    margin: auto;
+    width: min(28rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.message-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.message-text {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    margin-bottom: 1.25rem;
+}
+
+.message-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.message-actions button {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+    border: 1px solid var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-main);
 }
 
 .spinner {

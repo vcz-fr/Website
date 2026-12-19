@@ -27,6 +27,7 @@
 !/public/**/*.css
 !/public/**/*.gif
 !/public/**/*.html
+!/public/**/*.icc
 !/public/**/*.ico
 !/public/**/*.jpg
 !/public/**/*.js
@@ -35,9 +36,11 @@
 !/public/**/*.png
 !/public/**/*.svg
 !/public/**/*.txt
+!/public/**/*.wasm
 !/public/**/*.webp
 !/public/**/*.woff
 !/public/**/*.woff2
+!/public/**/LICENSE*
 
 # Cloudflare Pages Functions
 !/functions/
