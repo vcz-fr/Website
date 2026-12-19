@@ -13,7 +13,7 @@ after day, your work log, your life log, your dreams.
 
 **Write Every Day** is an app that handles that "everyday" practice. Nothing you write will ever leave your computer.
 About this: please export and backup whatever you write from time to time or you might risk losing it, if it's important
-to you.
+to you. The buttons below the page export all of your pages to a file, and import them back, in this browser or another.
 
 ### How it works
 
@@ -28,13 +28,13 @@ Enough said, now make this tool your everyday writing companion!
 </div>
 
 <div class="card">
-  <p>
-    App readiness: <span class="indicator" id="readiness"></span>
-  </p>
   <form id="form" action="#">
-    <input id="input-date" type="date" min="2023-05-20">
-    <textarea id="input-text" placeholder="Type your text here" readonly></textarea>
+    <input id="input-date" type="date" min="2023-05-20" aria-label="Day">
+    <textarea id="input-text" placeholder="Type your text here" aria-label="Page of the selected day" readonly></textarea>
   </form>
+  <p id="status" class="app-status" role="status"></p>
+  <input id="export-btn" type="button" value="Export all pages">
+  <input id="import-btn" type="button" value="Import pages…" disabled>
 </div>
 
-<script async defer src="/apps/wed/script.js"></script>
+<script type="module" src="/apps/wed/script.js"></script>

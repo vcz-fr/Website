@@ -1,31 +1,57 @@
-const _id = id => document.getElementById(id);
-const _tpl = (l, ao, bo) => `<tr><td${ao === bo ? ' class="eql"' : ''}>${l}</td><td class="a">${ao}</td><td class="b">${bo}</td></tr>`;
+const $ = (id) => document.getElementById(id);
 
-const extractStats = (str) => str.normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLocaleUpperCase()
-    .split("")
-    .reduce(
-        (acc, cur) => acc.set(cur, (acc.get(cur) ?? 0) + 1),
-        new Map()
-    );
+// Counted by grapheme, what a reader sees as one character: 👍 is one, not two UTF-16 halves
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const collator = new Intl.Collator(undefined, { numeric: true });
+const SPACING_OR_PUNCTUATION = /^[\p{White_Space}\p{P}]+$/u;
+// Invisible characters get a name in the table
+const NAMES = { " ": "Space", "\n": "Line break", "\t": "Tab", "\u00a0": "No-break space" };
 
-const update = () => {
-    const fd = new FormData(_id("form"));
-    const [a, b] = [fd.get("text-a"), fd.get("text-b")];
-    const [a_map, b_map] = [extractStats(a), extractStats(b)];
-    const l_set = new Set([...a_map.keys(), ...b_map.keys()]);
-    const l_ord = Array.from(l_set).sort((a, b) => a > b);
-
-    _id("response").innerHTML = l_ord.map((l) => _tpl(l, a_map.get(l) ?? 0, b_map.get(l) ?? 0)).join("");
+const extractStats = (str, ignoreSpacing) => {
+    const normalized = str
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        // Recomposed: scripts such as Korean would otherwise be counted in parts (한 as ᄒ, ᅡ, ᆫ)
+        .normalize("NFC")
+        .toLocaleUpperCase();
+    const counts = new Map();
+    for (const { segment } of graphemes.segment(normalized)) {
+        if (ignoreSpacing && SPACING_OR_PUNCTUATION.test(segment)) continue;
+        counts.set(segment, (counts.get(segment) ?? 0) + 1);
+    }
+    return counts;
 };
 
-// Go!
-_id("text-a").addEventListener("input", update);
-_id("text-b").addEventListener("input", update);
+const cell = (text, className) => {
+    const td = document.createElement("td");
+    td.textContent = text;
+    if (className) td.className = className;
+    return td;
+};
 
-// When the page is refresh, form fields may not be unset by the browser
-// Instead of requiring the user to interact with the textareas, we just update the table
+const update = () => {
+    const ignoreSpacing = $("ignore-spacing").checked;
+    const a = extractStats($("text-a").value, ignoreSpacing);
+    const b = extractStats($("text-b").value, ignoreSpacing);
+    const letters = [...new Set([...a.keys(), ...b.keys()])].sort(collator.compare);
+
+    $("response").replaceChildren(
+        ...letters.map((letter) => {
+            const [countA, countB] = [a.get(letter) ?? 0, b.get(letter) ?? 0];
+            const tr = document.createElement("tr");
+            tr.append(
+                cell(NAMES[letter] ?? letter, countA === countB ? "eql" : ""),
+                cell(countA, "a"),
+                cell(countB, "b")
+            );
+            return tr;
+        })
+    );
+};
+
+$("text-a").addEventListener("input", update);
+$("text-b").addEventListener("input", update);
+$("ignore-spacing").addEventListener("change", update);
+
+// On reload, browsers may restore the fields: the table follows without waiting for an edit
 update();
-
-_id("readiness").classList.add("success");

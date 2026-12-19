@@ -7,9 +7,7 @@ active: fowler
 ## Fowler
 ### The need
 
-**Fowler** is an encryption and decryption tool using Web cryptography technologies. Its usage of experimental
-technologies also implies that this tool will only work on the latest browser versions and might stop working in the
-future whenever one of the experimental technologies gets deprecated.
+**Fowler** is an encryption and decryption tool using Web cryptography technologies.
 
 It is not recommended using this tool for sensitive matters, even though it will run in your environment, even offline.
 The encryption and decryption algorithms are public, which means that anyone with sufficient computing power and time
@@ -29,14 +27,11 @@ box below. Clicking that box will automatically select the text for you, even th
 </div>
 
 <div class="card">
-    <p>
-        App readiness: <span class="indicator" id="readiness"></span>
-    </p>
-    <input id="key" type="text" placeholder="Encryption key" />
-    <textarea id="message" placeholder="Type your message here"></textarea>
+    <input id="key" type="text" placeholder="Encryption key" aria-label="Key" />
+    <textarea id="message" placeholder="Type your message here" aria-label="Message"></textarea>
     <input id="action-enc" type="button" value="Encrypt!" />
     <input id="action-dec" type="button" value="Decrypt!" />
-    <textarea id="response" placeholder="The response will be displayed here" readonly></textarea>
+    <textarea id="response" placeholder="The response will be displayed here" aria-label="Result" readonly></textarea>
 </div>
 
-<script async defer src="/apps/fowler/script.js"></script>
+<script type="module" src="/apps/fowler/script.js"></script>

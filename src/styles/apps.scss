@@ -1,3 +1,14 @@
+// Status line of an app: notices, and errors in red
+.app-status {
+    &:empty {
+        display: none;
+    }
+
+    &.error {
+        color: var(--indicator-error);
+    }
+}
+
 // Anagram
 
 .anagram {
@@ -11,6 +22,18 @@
 
     .eql {
         background: var(--bg-success);
+    }
+
+    // The site's inputs are full-width; a checkbox sits before its label instead
+    .option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        input {
+            width: auto;
+            margin: 0;
+        }
     }
 
     table {

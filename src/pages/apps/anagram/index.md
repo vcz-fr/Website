@@ -18,19 +18,17 @@ diacritics.
 
 The section below contains three elements: two text boxes and a table. When a text box is modified, we compute the list
 of characters it contains and compare it to the list of the other text box. Diacritics and case are normalized before
-the comparison.
+the comparison. Spaces and punctuation are ignored unless you untick the option.
 
 Happy anagramming!
 
 </div>
 
 <div class="card anagram">
-    <p>
-        App readiness: <span class="indicator" id="readiness"></span>
-    </p>
     <form id="form" action="#">
-        <textarea class="a" name="text-a" id="text-a" placeholder="Type your text here" required></textarea>
-        <textarea class="b" name="text-b" id="text-b" placeholder="Type your text here" required></textarea>
+        <textarea class="a" name="text-a" id="text-a" placeholder="Type your text here" aria-label="First text" required></textarea>
+        <textarea class="b" name="text-b" id="text-b" placeholder="Type your text here" aria-label="Second text" required></textarea>
+        <label class="option"><input type="checkbox" id="ignore-spacing" checked> Ignore spaces and punctuation</label>
     </form>
     <hr>
     <table>
@@ -45,4 +43,4 @@ Happy anagramming!
     </table>
 </div>
 
-<script async defer src="/apps/anagram/script.js"></script>
+<script type="module" src="/apps/anagram/script.js"></script>
