@@ -1,0 +1,38 @@
+---
+import Default from "../../layouts/Default.astro";
+import { excerptPreview, getLatestPosts } from "../../lib/blog";
+import { longDate } from "../../lib/liquid";
+import { renderMarkdown } from "../../lib/markdown";
+
+const [latest] = await getLatestPosts();
+
+// Rendered as Markdown on purpose: Jekyll inlined the excerpt before Markdown conversion,
+// so only its first paragraph ends up in the blockquote.
+const html = await renderMarkdown(`
+<div class="card" markdown="1">
+
+# The blogging craze had me too
+
+What if we could do better? How can we learn from our collective mistakes? It is time to explore the blogging universe
+and to contribute my thoughts. Where does this wish to blog came from? I wish to produce the spark that leads to greater
+discoveries. I wish for people to help their community so that our paths may cross one day.
+
+There is no server to manage, no hosting costs or headaches, just a domain. Just a domain with free reading content. I
+will never add any third party comment tool or analytics. If you do enjoy the contents, come by [the place that hosts it](https://github.com/vcz-fr/Website){:rel="nofollow"}
+and leave your mark. Or check out my personal website, my Meetup notes or my apps.
+
+</div>
+<div class="card preview" markdown="1">
+
+## Latest post: [${latest.title}](${latest.url})
+
+Posted ${longDate(latest.date)}
+
+> ${excerptPreview(latest)}
+
+_[Read more](${latest.url})&hellip;_
+
+</div>
+`);
+---
+<Default active="index"><Fragment set:html={html} /></Default>

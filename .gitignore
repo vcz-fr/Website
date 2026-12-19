@@ -5,84 +5,44 @@
 !/.gitignore
 !/README.md
 !/package.json
-!/bun.lock
+!/package-lock.json
+!/astro.config.mjs
+!/mise.lock
+!/mise.toml
+!/tsconfig.json
 
-# Jekyll
-!/_data/
-!/_data/*.yml/
+# Astro sources
+!/src/
+!/src/**/
+!/src/**/*.astro
+!/src/**/*.md
+!/src/**/*.scss
+!/src/**/*.ts
+!/src/**/*.yml
 
-!/_posts/
-!/_posts/*/
-!/_posts/*/*.md
+# Static files, served as-is
+!/public/
+!/public/**/
+!/public/**/*.avif
+!/public/**/*.css
+!/public/**/*.gif
+!/public/**/*.html
+!/public/**/*.ico
+!/public/**/*.jpg
+!/public/**/*.js
+!/public/**/*.mjs
+!/public/**/*.pdf
+!/public/**/*.png
+!/public/**/*.svg
+!/public/**/*.txt
+!/public/**/*.webp
+!/public/**/*.woff
+!/public/**/*.woff2
 
-!/_includes/
-!/_includes/partials/
-!/_includes/**/*.html
-
-!/_layouts/
-!/_layouts/*.html
-
-!/_sass/
-!/_sass/*.scss
-
-!/_config.yml
-!/404.md
-!/index.md
-
-# App files
-
-!/favicon.ico
-!/*.md
-
+# Cloudflare Pages Functions
 !/functions/
 !/functions/api/
 !/functions/api/*.ts
-
-!/apps/
-!/apps/*/
-!/apps/*/*.css
-!/apps/*/*.js
-!/apps/*/*.mjs
-!/apps/*/*.html
-!/apps/*/index.md
-!/apps/index.md
-
-!/blog/
-!/blog/all/
-!/blog/categories/
-!/blog/index.md
-!/blog/all/index.html
-!/blog/categories/*.md
-
-!/slides/
-!/slides/*/
-!/slides/*/assets/
-!/slides/*/assets/**/
-!/slides/*/assets/**/*.avif
-!/slides/*/assets/**/*.png
-!/slides/*/assets/**/*.svg
-!/slides/*/assets/**/*.gif
-!/slides/index.md
-!/slides/*/index.html
-
-!/assets/
-!/assets/css/
-!/assets/css/*.scss
-!/assets/js/
-!/assets/js/*.js
-!/assets/font/
-!/assets/font/*.woff
-!/assets/font/*.woff2
-!/assets/img/
-!/assets/img/portfolio/
-!/assets/img/posts/
-!/assets/img/posts/*/
-!/assets/img/**/*.avif
-!/assets/img/**/*.webp
-!/assets/img/**/*.png
-!/assets/img/**/*.jpg
-!/assets/resume/
-!/assets/resume/*.pdf
 
 # Cloudflare Workers
 !/workers/

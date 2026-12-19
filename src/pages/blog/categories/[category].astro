@@ -1,0 +1,23 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import PostList from "../../../components/PostList.astro";
+import Default from "../../../layouts/Default.astro";
+import { getCategories } from "../../../lib/blog";
+
+export async function getStaticPaths() {
+    return (await getCollection("categories")).map((entry) => ({ params: { category: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: CollectionEntry<"categories"> };
+const posts = (await getCategories()).get(entry.data.collection) ?? [];
+// The Jekyll layout wrapped the rendered paragraphs in another <p>: kept for identical DOM
+const content = `<p>\n        ${entry.rendered?.html ?? ""}\n    </p>`;
+---
+<Default>
+<div class="card">
+    <h1>{entry.data.collection}</h1>
+
+    <Fragment set:html={content} />
+</div>
+
+<PostList posts={posts} />
+</Default>

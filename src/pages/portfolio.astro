@@ -1,0 +1,35 @@
+---
+import Default from "../layouts/Default.astro";
+import { portfolio } from "../lib/data";
+import { renderMarkdown } from "../lib/markdown";
+
+const intro = await renderMarkdown(`
+## The past, the present
+
+This is a showcase of my past and present work. There are repeating themes, ideas and technologies. This is only the
+_tip of the iceberg_ and I would enjoy going into details about projects that did not make it to this list.
+`);
+
+const items = await Promise.all(
+    portfolio.map(async (item) => {
+        const link = item.link.url === "#" ? "" : `[Let's go!](${item.link.url})${item.link.follow ? "" : '{:rel="nofollow"}'}`;
+        return { ...item, html: await renderMarkdown(`### ${item.name}\n\n${item.description}\n\n${link}`) };
+    }),
+);
+---
+<Default active="portfolio">
+<div id="portfolio">
+<div class="card" set:html={intro} />
+
+{items.map((item) => (
+<div class="card portfolio-item">
+    <picture class="portfolio-image">
+        {item.image.exts.includes("avif") && <source type="image/avif" srcset={`/assets/img/portfolio/${item.image.id}.avif`}>}
+        {item.image.exts.includes("webp") && <source type="image/webp" srcset={`/assets/img/portfolio/${item.image.id}.webp`}>}
+        <img alt={item.name} loading="lazy" decoding="async" src={`/assets/img/portfolio/${item.image.id}.webp`}>
+    </picture>
+    <div set:html={item.html} />
+</div>
+))}
+</div>
+</Default>

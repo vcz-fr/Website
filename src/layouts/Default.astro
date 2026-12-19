@@ -1,0 +1,34 @@
+---
+import "../styles/global.scss";
+import Navigation from "../components/Navigation.astro";
+import Title from "../components/Title.astro";
+import type { Section } from "../lib/data";
+
+interface Props {
+    /** Menu entry to highlight; Markdown pages pass it through front matter */
+    active?: string;
+    frontmatter?: { active?: string };
+}
+const active = Astro.props.active ?? Astro.props.frontmatter?.active;
+const path = Astro.url.pathname;
+const section: Section = path.startsWith("/apps") ? "apps" : path.startsWith("/blog") ? "blog" : "home";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Vincenzo Scalzi - Web Performance Addict && Engineer</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <link rel="canonical" href="https://vcz.fr"/>
+    <link type="application/atom+xml" rel="alternate" href="https://vcz.fr/feed.xml" />
+</head>
+<body>
+    <div id="menu">
+        <Title />
+        <Navigation section={section} active={active} />
+    </div>
+    <div id="content">
+        <slot />
+    </div>
+</body>
+</html>

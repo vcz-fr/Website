@@ -1,0 +1,19 @@
+---
+import { excerptPreview, type Post } from "../lib/blog";
+import { longDate } from "../lib/liquid";
+
+interface Props {
+    post: Post;
+}
+const { post } = Astro.props;
+---
+<div class="card preview">
+    <h2><a href={post.url}>{post.title}</a></h2>
+    <p>
+        Posted {longDate(post.date)}
+    </p>
+
+    <blockquote set:html={excerptPreview(post)} />
+
+    <p><i><a href={post.url}>Read more&hellip;</a></i></p>
+</div>

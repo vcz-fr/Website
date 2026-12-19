@@ -1,0 +1,42 @@
+---
+import Default from "../../layouts/Default.astro";
+import { getPosts, type Post } from "../../lib/blog";
+import { longDate, slugify } from "../../lib/liquid";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    return posts.map((post, i) => ({
+        // `/blog/cloud/2019/10/28/faas-terraform`, emitted as `.html` by the "preserve" build format
+        params: { post: post.id.slice("/blog/".length) },
+        props: { post, previous: posts[i - 1], next: posts[i + 1] },
+    }));
+}
+const { post, previous, next } = Astro.props as { post: Post; previous?: Post; next?: Post };
+const minutes = post.readingTime;
+---
+<Default>
+<div class="card">
+    <h1>{post.title}</h1>
+
+    <p>
+        Posted on {longDate(post.date)}<br>
+        Category: 
+        {post.categories.map((category) => <a href={`/blog/categories/${slugify(category)}`}>{category}</a>)}<br>
+        Tags: <b set:html={[...post.tags].sort().join("</b> ; <b>")} />
+    </p>
+    <p>
+        <span class="purple">Next:</span>
+        {next ? <a href={next.url}>{next.title}</a> : <span>You have reached the end&hellip;</span>}
+
+        <br>
+
+        <span class="purple">Previous:</span>
+        {previous ? <a href={previous.url}>{previous.title}</a> : <span>You have reached the beginning&hellip;</span>}
+    </p>
+    <p>
+        ⏱ Estimated reading time: {minutes} minute{minutes > 1 && "s"}
+    </p>
+</div>
+
+<div class="card" id="article" set:html={post.html} />
+</Default>
