@@ -1,9 +1,11 @@
 ---
 layout: ../layouts/Default.astro
 active: skills
+title: "Skills"
+description: "The technologies, practices and soft skills Vincenzo Scalzi works with, and how he weighs them."
 ---
 
-<div class="card" markdown="1">
+<div class="card">
 
 ## Abilities
 
@@ -15,7 +17,7 @@ Innovation is not linked to tooling. People and processes are the biggest driver
 
 </div>
 
-<div class="card" markdown="1">
+<div class="card">
 
 ### The techie
 
@@ -54,7 +56,7 @@ And here's the weird stuff I had to deal with. It is milquetoast compared to som
 
 </div>
 
-<div class="card" markdown="1">
+<div class="card">
 
 ### The human
 
@@ -80,7 +82,7 @@ cannot reasonably expect any reward from taking no risk, can I?
 
 </div>
 
-<div class="card" markdown="1">
+<div class="card">
 
 ### The other stuff
 

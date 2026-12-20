@@ -1,7 +1,6 @@
-// Ports of the Jekyll/Liquid filters the templates relied on, kept byte-compatible.
+// Text and date helpers carried over from the Jekyll templates
 
-/** Ruby's String#split with no argument: runs of ASCII whitespace, leading whitespace ignored. */
-const rubySplit = (s: string) => s.split(/[ \t\n\v\f\r]+/).filter(Boolean);
+const splitWords = (s: string) => s.split(/\s+/).filter(Boolean);
 
 /** `strip_html` */
 export const stripHtml = (s: string) =>
@@ -9,15 +8,15 @@ export const stripHtml = (s: string) =>
 
 /** `truncatewords` (Liquid 4: truncates, with "...", as soon as there are `words` words or more) */
 export function truncateWords(s: string, words: number): string {
-    const list = rubySplit(s);
+    const list = splitWords(s);
     return list.length > words - 1 ? `${list.slice(0, words).join(" ")}...` : s;
 }
 
 /** `number_of_words` */
-export const numberOfWords = (s: string) => rubySplit(s).length;
+export const numberOfWords = (s: string) => splitWords(s).length;
 
 /** `normalize_whitespace` */
-export const normalizeWhitespace = (s: string) => s.replace(/[ \t\n\v\f\r]+/g, " ").trim();
+export const normalizeWhitespace = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** `xml_escape` */
 export const xmlEscape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

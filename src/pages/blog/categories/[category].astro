@@ -1,6 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
-import PostList from "../../../components/PostList.astro";
+import PostPreview from "../../../components/PostPreview.astro";
 import Default from "../../../layouts/Default.astro";
 import { getCategories } from "../../../lib/blog";
 
@@ -9,15 +9,13 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props as { entry: CollectionEntry<"categories"> };
 const posts = (await getCategories()).get(entry.data.collection) ?? [];
-// The Jekyll layout wrapped the rendered paragraphs in another <p>: kept for identical DOM
-const content = `<p>\n        ${entry.rendered?.html ?? ""}\n    </p>`;
 ---
-<Default>
+<Default title={`${entry.data.collection} posts`} description={`Every article of the blog in the ${entry.data.collection} category, most recent first.`}>
 <div class="card">
     <h1>{entry.data.collection}</h1>
 
-    <Fragment set:html={content} />
+    <Fragment set:html={entry.rendered?.html} />
 </div>
 
-<PostList posts={posts} />
+{posts.map((post) => <PostPreview post={post} />)}
 </Default>

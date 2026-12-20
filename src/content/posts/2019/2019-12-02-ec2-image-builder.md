@@ -13,24 +13,24 @@ _Gekko @ re:Invent 2019 – Monday, December 2nd of 2019_
 
 ## The issue with image building
 
-[Amazon Elastic Compute Cloud](https://aws.amazon.com/ec2/){:rel="nofollow"} or [EC2](https://aws.amazon.com/ec2/){:rel="nofollow"}
+[Amazon Elastic Compute Cloud](https://aws.amazon.com/ec2/) or [EC2](https://aws.amazon.com/ec2/)
 is one of the AWS top services. Its scope in terms of covered needs is immense and grows constantly with the
 introduction of new variants of operating systems, services and additional hardware.
 
 When a service is that ubiquitous, it becomes a standard and naturally forms its ecosystem. Today, this new feature
-concerns one of the weakest links of EC2 which will certainly have caused headaches to more than one person: [Amazon Machine Images](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html){:rel="nofollow"}
+concerns one of the weakest links of EC2 which will certainly have caused headaches to more than one person: [Amazon Machine Images](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html)
 construction.
 
 <!-- READ MORE -->
 
-Take the example of [Docker](https://www.docker.com/){:rel="nofollow"}. To create an image, it is common to use a [Dockerfile](https://docs.docker.com/engine/reference/builder/){:rel="nofollow"}
-as a base which gets executed with `docker build` or with [Buildah](https://buildah.io/){:rel="nofollow"}. This process
+Take the example of [Docker](https://www.docker.com/). To create an image, it is common to use a [Dockerfile](https://docs.docker.com/engine/reference/builder/)
+as a base which gets executed with `docker build` or with [Buildah](https://buildah.io/). This process
 executes a set of instructions, potentially accompanied by tests and produces the image. We can then create an
 environment, the container, from this image or send it to a system that will host and distribute it, the registry.
 
 How does this translate for AWS? Until now, it has been necessary to set up a process that starts an EC2, retrieves the
 components to install and saves the instance. This requires a tight process due to the future production of the AMI and
-the use of third party automation tools such as [Ansible](https://www.ansible.com/){:rel="nofollow"} or [Packer](https://www.packer.io/){:rel="nofollow"}.
+the use of third party automation tools such as [Ansible](https://www.ansible.com/) or [Packer](https://www.packer.io/).
 Third-party solutions have their advantages and disadvantages: the need can be filled more easily although the solution
 becomes less flexible and will cause operational friction due to communication between tools.
 
@@ -46,8 +46,8 @@ compile it, send status notifications and and so on and so forth.
 
 This solution would not be complete if it did not offer flexibility to its users. Although EC2 Image Builder only
 supports Amazon Linux 2, Windows 2012R2, 2016 and 2019 operating systems, it offers software components for **creating**
-solutions using PHP, Java -with [Amazon Corretto](https://aws.amazon.com/corretto/){:rel="nofollow"}-, Docker, Python,
-to **secure** them applying [STIG](https://en.wikipedia.org/wiki/Security_Technical_Implementation_Guide){:rel="nofollow"}
+solutions using PHP, Java -with [Amazon Corretto](https://aws.amazon.com/corretto/)-, Docker, Python,
+to **secure** them applying [STIG](https://en.wikipedia.org/wiki/Security_Technical_Implementation_Guide)
 and allowing operating system updates and **testing** them by checking their status, their ability to create files,
 connect to the network, reboot, use a package manager or connect with SSH. In addition, it is possible to add your own
 components to create solutions based on different technologies, secure them and test them in a more varied way.
@@ -63,11 +63,11 @@ Coupled with SNS and AWS Lambda, EC2 Image Builder can complete an architecture 
 by groups of instances. The image generation process can be triggered manually or scheduled, which can be interesting in
 the context of automating the updates of an application.
 
-Finally, it is important to note that the AWS SDKs have been updated to support AWS EC2 Image Builder: [Python](https://github.com/boto/boto3/blob/develop/.changes/1.10.29.json){:rel="nofollow"},
-[Go](https://github.com/aws/aws-sdk-go/releases/tag/v1.25.44){:rel="nofollow"}, [JavaScript](https://github.com/aws/aws-sdk-js/blob/master/CHANGELOG.md#25810){:rel="nofollow"},
-[.NET](https://github.com/aws/aws-sdk-net/blob/master/SDK.CHANGELOG.md#336400-2019-12-02-0931-utc){:rel="nofollow"}, [Java](https://github.com/aws/aws-sdk-java/blob/master/CHANGELOG.md#111684-2019-12-02){:rel="nofollow"},
-[Java v2](https://github.com/aws/aws-sdk-java-v2/blob/master/.changes/2.10.26.json){:rel="nofollow"}, [PHP](https://github.com/aws/aws-sdk-php/releases/tag/3.124.0){:rel="nofollow"}
-and [Ruby](https://github.com/aws/aws-sdk-ruby/releases/tag/v2.11.407){:rel="nofollow"}. This suggests that applications
+Finally, it is important to note that the AWS SDKs have been updated to support AWS EC2 Image Builder: [Python](https://github.com/boto/boto3/blob/develop/.changes/1.10.29.json),
+[Go](https://github.com/aws/aws-sdk-go/releases/tag/v1.25.44), [JavaScript](https://github.com/aws/aws-sdk-js/blob/master/CHANGELOG.md#25810),
+[.NET](https://github.com/aws/aws-sdk-net/blob/master/SDK.CHANGELOG.md#336400-2019-12-02-0931-utc), [Java](https://github.com/aws/aws-sdk-java/blob/master/CHANGELOG.md#111684-2019-12-02),
+[Java v2](https://github.com/aws/aws-sdk-java-v2/blob/master/.changes/2.10.26.json), [PHP](https://github.com/aws/aws-sdk-php/releases/tag/3.124.0)
+and [Ruby](https://github.com/aws/aws-sdk-ruby/releases/tag/v2.11.407). This suggests that applications
 that are dependent on these libraries will be updated in turn in the near future.
 
 ## Demonstration
@@ -101,4 +101,4 @@ then be automatically exposed to the AWS accounts of the organization that wish 
 Finally, the last step of the process definition is a review before validation. The process will not start immediately
 after its creation. Its first run will follow the frequency assigned to it.
 
-EC2 Image Builder is available in all AWS regions. All that remains now is to [discover the service](https://console.aws.amazon.com/imagebuilder/){:rel="nofollow"}.
+EC2 Image Builder is available in all AWS regions. All that remains now is to [discover the service](https://console.aws.amazon.com/imagebuilder/).

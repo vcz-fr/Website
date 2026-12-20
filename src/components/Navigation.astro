@@ -29,5 +29,5 @@ const categories = section === "blog" ? [...(await getCategories()).keys()] : []
 <nav class="card links">
     <h2 class="text-center">Socials</h2>
     {social.linkedin && <a href={`https://linkedin.com/in/${social.linkedin}`} rel="nofollow" style="color:#007bb5"><span class="icon">&#xf0e1;</span> LinkedIn</a>}
-    {social.github && <a href={`https://github.com/${social.github}`} rel="nofollow" style="color: var(--accent-color)"><span class="icon">&#xf113;</span> GitHub</a>}
+    {social.github && <a href={`https://github.com/${social.github}`} rel="nofollow"><span class="icon">&#xf113;</span> GitHub</a>}
 </nav>

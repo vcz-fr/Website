@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from "astro";
+import PostPreview from "../../../../components/PostPreview.astro";
+import Default from "../../../../layouts/Default.astro";
+import { getLatestPosts } from "../../../../lib/blog";
+
+// Page 1 is /blog/all/, then /blog/all/2/ and so on
+export const getStaticPaths = (async ({ paginate }) => paginate(await getLatestPosts(), { pageSize: 10 })) satisfies GetStaticPaths;
+const { page } = Astro.props;
+const n = page.currentPage;
+---
+<Default title={n === 1 ? "All posts" : `All posts, page ${n}`} description={`Every article of the blog, most recent first${n === 1 ? "" : `: page ${n} of ${page.lastPage}`}.`}>
+<div class="card">
+    <h1>Recent articles</h1>
+
+    <p>
+        Here are the most recent articles of this blog. They grow up so fast.
+    </p>
+</div>
+
+{page.data.map((post) => <PostPreview post={post} />)}
+
+<div class="card" id="pagination">
+  <span class="prev">
+    {page.url.prev ? <a href={page.url.prev}>Previous</a> : "Previous"}
+  </span>
+
+  <span class="page">
+    Page {n} of {page.lastPage}
+  </span>
+
+  <span class="next">
+    {page.url.next ? <a href={page.url.next}>Next</a> : "Next"}
+  </span>
+</div>
+</Default>

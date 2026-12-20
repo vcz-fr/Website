@@ -14,17 +14,17 @@ relevant content.
 <!-- READ MORE -->
 
 Granted, this daunting situation sparked positive initiatives. In Analytics, you can have better for a decent price with
-services such as [Plausible](https://plausible.io/){:rel="nofollow"} and [Fathom](https://usefathom.com/){:rel="nofollow"}.
+services such as [Plausible](https://plausible.io/) and [Fathom](https://usefathom.com/).
 Nevertheless, the vast majority of the web still concentrates on a small number of actors.
 
 Today, we will focus on DNS.
 
 ## What is DNS?
 
-DNS stands for "Domain Name System". If you have never heard of it, go check out [HowDNSWorks](https://howdns.works/){:rel="nofollow"}
-by [DNSimple](https://dnsimple.com/){:rel="nofollow"}. This should clarify things as we delve into some explanations.
+DNS stands for "Domain Name System". If you have never heard of it, go check out [HowDNSWorks](https://howdns.works/)
+by [DNSimple](https://dnsimple.com/). This should clarify things as we delve into some explanations.
 See, the Web is a collection of intertwined services. Your computer does not have intimate knowledge of the Web but you
-do! To access a website, either you know the URL by heart, you search on your favorite search engine like [DuckDuckGo](https://duckduckgo.com/){:rel="nofollow"},
+do! To access a website, either you know the URL by heart, you search on your favorite search engine like [DuckDuckGo](https://duckduckgo.com/),
 or you click on a link. After that, there is nothing magical: your browser locates the website by speaking to
 authoritative third parties until it finds the IP address, connects to the IP address and downloads whatever kitten
 pictures you requested.
@@ -51,20 +51,20 @@ expensive products or services or, even worse, you could end up paying more for 
 
 If you follow this blog closely, I already gave one piece of advice that has to deal with URLs: using a [content blocker](/blog/tools/2020/06/03/started-using-adblocker.html) to reduce your digital footprint and declutter your web experience but
 this does nothing outside of the realm of your browser. Think apps, games, OS. Content blockers do not apply to these
-services. The clutter is still present, if not worse! In ["Reduce, Reuse, Recycle"](https://www.epa.gov/recycle){:rel="nofollow"},
+services. The clutter is still present, if not worse! In ["Reduce, Reuse, Recycle"](https://www.epa.gov/recycle),
 there is a will to consume what you need, when you need it and transform it afterwards. **Reduce** should always be your
 first step: ask less of your devices and more of your offline interactions! The others are difficult to achieve unless
 you know your stuff pretty well and we are not talking about it here.
 
 Let's address the first issue first: how do we encrypt DNS? Well that is simply hard today. DNS has been introduced in
-1987 with [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035){:rel="nofollow"} and has been designed for the
+1987 with [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035) and has been designed for the
 Internet of that era. Today, DNS is so present that even deviating slightly from the protocol causes disruptions so you
-cannot upgrade the protocol like any other application. This effect is called [Protocol ossification](https://en.wikipedia.org/wiki/Protocol_ossification){:rel="nofollow"}.
+cannot upgrade the protocol like any other application. This effect is called [Protocol ossification](https://en.wikipedia.org/wiki/Protocol_ossification).
 To avoid it, you could use protocols that are more flexible and natively support what you are looking for, just like
-HTTPS and [QUIC](https://datatracker.ietf.org/doc/html/rfc9000){:rel="nofollow"}! Both of these protocols natively
+HTTPS and [QUIC](https://datatracker.ietf.org/doc/html/rfc9000)! Both of these protocols natively
 support encryption and are the foundation of your Web experience so they are reliableand very flexible. We just need
-some sort of standard to emulate DNS inside an HTTPS or a QUIC request. Enter DNS over TLS from [RFC7858](https://datatracker.ietf.org/doc/html/rfc7858){:rel="nofollow"}
-and DNS over HTTPS from [RFC8484](https://datatracker.ietf.org/doc/html/rfc8484){:rel="nofollow"}. Long story short,
+some sort of standard to emulate DNS inside an HTTPS or a QUIC request. Enter DNS over TLS from [RFC7858](https://datatracker.ietf.org/doc/html/rfc7858)
+and DNS over HTTPS from [RFC8484](https://datatracker.ietf.org/doc/html/rfc8484). Long story short,
 these two protocols can send encrypted DNS requests to a provider which resolves them and returns basically the same
 result. While you will need to trust this actor, no one else will be able to inspect your traffic on the way.
 
@@ -73,10 +73,10 @@ result. While you will need to trust this actor, no one else will be able to ins
 When it comes to privacy, navigating the sea of products is extremely energy-consuming. Even the suggestions on this
 blog post are not the best of the best. Essentially, whenever you can, trust services you build, then services you host.
 If you cannot, then find some service that is highly praised and trusted by authorities you support. For instance, I
-support [Mozilla](https://www.mozilla.org/en-US/){:rel="nofollow"} and their mission to make the Web better. I use and
-love their browser [Firefox Developer Edition](https://www.mozilla.org/en-US/firefox/developer/){:rel="nofollow"}. This
-browser implemented DNS over HTTPS supporting two providers: [Cloudflare's 1.1.1.1](one.one.one.one){:rel="nofollow"}
-and [NextDNS](https://nextdns.io/){:rel="nofollow"}.
+support [Mozilla](https://www.mozilla.org/en-US/) and their mission to make the Web better. I use and
+love their browser [Firefox Developer Edition](https://www.mozilla.org/en-US/firefox/developer/). This
+browser implemented DNS over HTTPS supporting two providers: [Cloudflare's 1.1.1.1](https://one.one.one.one/)
+and [NextDNS](https://nextdns.io/).
 
 Do not get me wrong, both of these services are exceptional and I personnally recommend NextDNS as it provides more
 configuration options for an increased efficiency. Both offer comprehensive setup guides but one gives you more control.
@@ -84,24 +84,24 @@ Why don't we check out what options it provides?
 
 You can block or allow domains to be resolved, meaning NextDNS will respond with the actual service IP instead of an
 error. You can block common services such as Facebook, Tiktok or Amazon and schedule their blocking, block entire
-categories of services such as Dating or Gambling, enable common blocklists you already use with [uBlock Origin](https://ublockorigin.com/){:rel="nofollow"},
+categories of services such as Dating or Gambling, enable common blocklists you already use with [uBlock Origin](https://ublockorigin.com/),
 block dubious websites and so on. And you can create multiple configurations for multiple class of devices: work,
 personal, family-friendly. You can monitor and slightly configure the monitoring of the resolved and blocked
 domains and even add your own rewrite rules.
 
 I used to spend quite some time on my phone. When I did, NextDNS deflected clountless numbers of ad and tracking
 services. About 35% of the DNS requests were blocked. Since I reduced my reliance on portable devices, this fell to just
-below 20%. [AMP](https://amp.dev/){:rel="nofollow"} news sites were crippled with ads but I could only read the same
+below 20%. [AMP](https://amp.dev/) news sites were crippled with ads but I could only read the same
 content: a message telling me that loading the ad failed.
 
-Frankly, I love NextDNS and I welcome their new features. Just a few days ago, on May 31st of 2021, they announced on [their Twitter account](https://twitter.com/NextDNS){:rel="nofollow"}
-that they switched to the latest and more efficient certificate chain from [Let's Encrypt](https://letsencrypt.org/){:rel="nofollow"}
-for more efficient and secure encryption. I contributed a few translations for their French version on [their Crowdin project](https://crowdin.com/project/nextdns){:rel="nofollow"}.
+Frankly, I love NextDNS and I welcome their new features. Just a few days ago, on May 31st of 2021, they announced on [their Twitter account](https://twitter.com/NextDNS)
+that they switched to the latest and more efficient certificate chain from [Let's Encrypt](https://letsencrypt.org/)
+for more efficient and secure encryption. I contributed a few translations for their French version on [their Crowdin project](https://crowdin.com/project/nextdns).
 You know what separates NextDNS from the rest of the pack: I am paying for it because I **want** to support the effort.
 
 I want you to try NextDNS. Their free offering gives you 300k DNS requests after which it acts as a
 regular-but-souped-up DNS resolver for the rest of the month. This is enough to test its efficiency on your devices. If
-you do check it out then think about me by using [this referral link](https://nextdns.io/?from=64dcu5sy){:rel="nofollow"}.
+you do check it out then think about me by using [this referral link](https://nextdns.io/?from=64dcu5sy).
 It does not cost you a cent and will probably not lead to a payout anytime soon but if it can help in any way then it is
 a win in my book.
 

@@ -1,1 +1,1 @@
-Sitemap: https://vcz.fr/sitemap.xml
+Sitemap: https://vcz.fr/sitemap-index.xml

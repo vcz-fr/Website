@@ -18,7 +18,15 @@ Yes, of course you can! If you like it, you are even encouraged to do so. Please
 
 ## History, reversed
 
-### v8 (current) - Joining forces
+### v9 (current) - Lift and shift
+Keeping Jekyll 4 running had become a chore of Ruby versions and gems, so we ported the website to
+[Astro](https://astro.build/) with Claude. The rule for the port was strict: same appearance, same structure, same URLs.
+Every page was compared against the live website until the only differences left were the intended ones. Building now
+takes Node and npm, nothing else.
+
+Now that this was done, we did a pass on the rest of the website, so make sure to rediscover it!
+
+### v8 - Joining forces
 Why have three websites when you can have just one. Seeing how difficult it was to export and maintain the recipe for UI
 elements, it was best to group the blog and the apps under the umbrella of the main website. That way, all three
 websites will be consistent in experience and design. This makes the whole package easier to maintain.

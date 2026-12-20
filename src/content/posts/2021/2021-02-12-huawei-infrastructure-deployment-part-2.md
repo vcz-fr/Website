@@ -4,7 +4,7 @@ categories: ["Cloud"]
 tags: ["huawei", "kubernetes"]
 ---
 
-**Words of notice:** This is an article has been written by [Antoine Cavaillé](https://github.com/AntoineCavaille){:rel="nofollow"}.
+**Words of notice:** This is an article has been written by [Antoine Cavaillé](https://github.com/AntoineCavaille).
 Many thanks for their consent to sharing this story here.
 
 ***
@@ -16,7 +16,7 @@ the different components needed by our application to run on Huawei Cloud.
 ## Part 1: Docker Repository
 
 To deploy our application on Kubernetes, we will be using Docker containers. Those containers will need an image to run
-and we chose to store the images on a Huawei Cloud managed Docker repository called [SoftWare Repository for Container](https://www.huaweicloud.com/intl/en-us/product/swr.html){:rel="nofollow"}
+and we chose to store the images on a Huawei Cloud managed Docker repository called [SoftWare Repository for Container](https://www.huaweicloud.com/intl/en-us/product/swr.html)
 or _SWR_ for short. An SWR will store your images and provide an HTTP address to each of them so that you can pull them
 from your Kubernetes cluster. To upload your newly created image, you can click on the “Upload through client” button in
 the upper right corner of the Console. The Console will generate temporary credentials for the SWR. You will then be
@@ -36,7 +36,7 @@ After that you will see your image on the Console and by clicking on it you will
 Deploying and maintaining a vanilla Kubernetes cluster is challenging, that is why Cloud providers have created managed
 services to handle administration tasks such as master provisioning or rolling updates. The implementation of the Huawei
 Cloud managed Kubernetes service is noteworthy; it is a mix of Kubernetes, Rancher and Helm repository all implemented
-at the same place and easy to deploy. First, let's review the [Huawei CCE](https://www.huaweicloud.com/intl/en-us/product/cce.html){:rel="nofollow"}
+at the same place and easy to deploy. First, let's review the [Huawei CCE](https://www.huaweicloud.com/intl/en-us/product/cce.html)
 _-Cloud Container Engine-_ cluster creation.
 
 ### Cluster creation
@@ -59,7 +59,7 @@ When all these steps are complete, you can create your cluster and move on to no
 
 On your CCE panel, go to `Resource Management > Nodepools`. This feature allows you to create a pool of nodes of a
 certain type and attach it to your Kubernetes cluster. It comes in handy if you want to mix several types of nodes,
-isolate workloads on certain machine types [using **NodeAffinity**](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity/){:rel="nofollow"}
+isolate workloads on certain machine types [using **NodeAffinity**](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity/)
 or enable node auto scaling to follow your workloads. When your cluster is created and a node pool is attached to it you
 can start deploying your Kubernetes resources on it!
 
@@ -74,7 +74,7 @@ Earlier there was a mention about **Rancher**. If you go to the Workloads tab yo
 resources and will have the ability to create and modify them directly from the interface. This helps when you want to
 easily debug a deployment or create a test workload from scratch. You can handle Deployments, Services, Secrets, etc.
 
-Then you have the **charts tab**. This part allows you to integrate [Helm](https://helm.sh/){:rel="nofollow"} charts
+Then you have the **charts tab**. This part allows you to integrate [Helm](https://helm.sh/) charts
 into your cluster through the interface. You can use Huawei Cloud sample charts like `nginx-ingress` and `elasticsearch`
 or even upload yours.
 

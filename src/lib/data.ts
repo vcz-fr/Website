@@ -1,8 +1,7 @@
-import { parse } from "yaml";
-import navigationYml from "../data/navigation.yml?raw";
-import portfolioYml from "../data/portfolio.yml?raw";
-import resumeYml from "../data/resume.yml?raw";
-import socialYml from "../data/social.yml?raw";
+import navigationJson from "../data/navigation.json";
+import portfolioJson from "../data/portfolio.json";
+import resumeJson from "../data/resume.json";
+import socialJson from "../data/social.json";
 
 export type Section = "home" | "apps" | "blog";
 export interface NavItem {
@@ -14,7 +13,8 @@ export interface NavItem {
 export interface PortfolioItem {
     name: string;
     description: string;
-    image: { id: number; exts: string[] };
+    /** public/assets/img/portfolio/<image>.avif */
+    image: number;
     link: { url: string; follow: boolean };
 }
 export interface Resume {
@@ -23,7 +23,7 @@ export interface Resume {
     "last-modified": number;
 }
 
-export const navigation: Record<Section, NavItem[]> = parse(navigationYml);
-export const portfolio: PortfolioItem[] = parse(portfolioYml);
-export const resumes: Resume[] = parse(resumeYml);
-export const social: { linkedin?: string; github?: string } = parse(socialYml);
+export const navigation: Record<Section, NavItem[]> = navigationJson;
+export const portfolio: PortfolioItem[] = portfolioJson;
+export const resumes: Resume[] = resumeJson;
+export const social: { linkedin?: string; github?: string } = socialJson;

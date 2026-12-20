@@ -1,9 +1,0 @@
----
-import type { Post } from "../lib/blog";
-import PostPreview from "./PostPreview.astro";
-
-interface Props {
-    posts: Post[];
-}
----
-{Astro.props.posts.map((post) => <PostPreview post={post} />)}

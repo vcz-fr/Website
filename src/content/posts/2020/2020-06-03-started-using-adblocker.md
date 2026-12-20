@@ -44,7 +44,7 @@ your interests and this is fine. In the context of this article, I prefer being 
 
 For this usage, what can be better than a general-purpose filter, also abusively called an Ad Blocker? "Ad Blockers" are
 too often semantically limited to just ads and seldom tracking when they can actually do all sorts of filtering
-including cosmetic. Granted, this led to a never-ending battle between Ad Blockers and [anti-Ad Blocker technologies](https://www.bbc.com/news/technology-46508234){:rel="nofollow"}
+including cosmetic. Granted, this led to a never-ending battle between Ad Blockers and [anti-Ad Blocker technologies](https://www.bbc.com/news/technology-46508234)
 then anti-anti-Ad Blocker technologies and so on... which, by the way, had a negative impact on users that do not use
 these technologies in the first place.
 
@@ -52,8 +52,8 @@ Installing such tool is child's play. Nevertheless, what would you need to get s
 
 ## This ain't an easy game
 
-I use and love [Firefox Developer Edition](https://www.mozilla.org/firefox/developer/){:rel="nofollow"} with only two
-add-ons: [Decentraleyes](https://decentraleyes.org/){:rel="nofollow"} and [uBlock Origin](https://github.com/gorhill/uBlock){:rel="nofollow"}.
+I use and love [Firefox Developer Edition](https://www.mozilla.org/firefox/developer/) with only two
+add-ons: [Decentraleyes](https://decentraleyes.org/) and [uBlock Origin](https://github.com/gorhill/uBlock).
 Nothing else. My browser is set to reject any kind of permission sollicitation and tracking and my extensions limit the
 amount of requests I send and receive.
 
@@ -65,7 +65,7 @@ this:
 _uBlock Origin's Easy mode_
 
 
-The number indicates the number of requests that have been blocked. What does the color mean? This represents your "[Blocking mode](https://github.com/gorhill/uBlock/wiki/Blocking-mode){:rel="nofollow"}".
+The number indicates the number of requests that have been blocked. What does the color mean? This represents your "[Blocking mode](https://github.com/gorhill/uBlock/wiki/Blocking-mode)".
 If you devour news like me, you will appreciate that the default mode is quite effective and there is room for
 improvement if you have a few more minutes to spare! I have been using the Medium mode for a while now with no negative
 impact on my daily browsing experience, quite the contrary even!
@@ -81,7 +81,7 @@ configuration, you might want to hold off with the default settings unless you k
 
 ## Reputation
 
-Before talking in depth about the capture, it is important to note that these features are meant for [advanced users](https://github.com/gorhill/uBlock/wiki/Advanced-user-features){:rel="nofollow"}.
+Before talking in depth about the capture, it is important to note that these features are meant for [advanced users](https://github.com/gorhill/uBlock/wiki/Advanced-user-features).
 We will never state this enough: use at your own risk.
 
 There are a lot of elements to talk about. First and foremost, the red cells are my doing: I did not wish to receive
@@ -117,7 +117,7 @@ over what you see on the web!
 
 After learning to play with this tool, I have truly noticed how strained my computing and networking resources were.
 Today, navigation feels fast again, my non-video network usage has dropped noticeably and the experience feels less
-janky. I even have one simple filter I am proud of, being a heavy [Tweetdeck](https://tweetdeck.twitter.com/){:rel="nofollow"}
+janky. I even have one simple filter I am proud of, being a heavy [Tweetdeck](https://tweetdeck.twitter.com/)
 user.
 
 To see the flow of requests in real time, click on the icon immediately on the left of the sliders icon of the
@@ -129,7 +129,7 @@ _The logger interface_
 
 
 This is the **Logger** interface. It displays the latest requests that have been handled and highlights those that have
-been rejected in red. See these red "beacon" requests? The [Beacon API](https://developer.mozilla.org/en-US/docs/Web/API/Beacon_API){:rel="nofollow"}
+been rejected in red. See these red "beacon" requests? The [Beacon API](https://developer.mozilla.org/en-US/docs/Web/API/Beacon_API)
 can sneak requests anytime, even when you are about to close the tab. I have yet to find a legitimate use case that
 benefits the user, therefore I decided to block beacons. To do so, I had to craft this rule: `*^$ping,important`. This
 informs the extension that beacon requests should be blocked in any case. How did I do that?
@@ -171,13 +171,11 @@ Removing that filter is simpler:
 
 ## Your turn!
 
-Now, if a website requests undesired contents, [rub some **beacon** on it](https://www.youtube.com/watch?v=wSReSGe200A){:rel="nofollow"}!
+Now, if a website requests undesired contents, [rub some **beacon** on it](https://www.youtube.com/watch?v=wSReSGe200A)!
 That is, you know what to do to restrict it. And if the web feels faster again, help the people around you realizing
 what the Web can become when some actors are kept in check. With regards to HTTP requests minimalism is key, whether
 you are an engineer or a casual meme browser.
 
 It is high time to play with your new tools now!
-
-## Footnotes
 
 [^1]: Starting with version [1.28.0](https://github.com/gorhill/uBlock/releases/tag/1.28.0), the green buttons have been removed from the default Dynamic Filtering interface because they are misunderstood, leading to privacy issues. There is a way to enable them back but please only use them as a last resort and prioritize the gray "noop" buttons when possible.

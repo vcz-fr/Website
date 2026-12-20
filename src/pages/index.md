@@ -1,20 +1,21 @@
 ---
 layout: ../layouts/Default.astro
 active: index
+description: "Vincenzo Scalzi, web performance addict and engineer: who I am, what I work on and how to reach me."
 ---
 
-<div class="card" markdown="1">
+<div class="card">
 
 ## About me
 
 Hello, I'm Vincenzo **Scalzi** and welcome to my corner of the Web!
 
 I love the Web and the gems it contains, the inspiration and the technologies and people that shape it. I am curious
-about everything, a technologist and like to share through my [notes](https://meetups.vcz.fr/), [my former newsletter](https://buttondown.com/pylote){:rel="nofollow"},
+about everything, a technologist and like to share through my [notes](https://meetups.vcz.fr/), [my former newsletter](https://buttondown.com/pylote),
 at meetups, [my slides](https://vcz.fr/slides) and with my co-workers, friends, family, network and so on!
 
 Technology has reached a point where it serves us better by giving us space to grow. I fully embrace this by using
-my time online to research and learn, notably from [Hacker News](https://news.ycombinator.com/){:rel="nofollow"},
+my time online to research and learn, notably from [Hacker News](https://news.ycombinator.com/),
 contribute new knowledge or find new ways to optimize my contributions. High performance can correlate with minimalism,
 sustainability and ease of operation and maintenance!
 
@@ -25,7 +26,7 @@ objective being to empower my company to do its best job even if it require cont
 
 I highly value surrounding people, their time and strive to make them empowered and myself replaceable. My work is truly
 complete when my customers are delighted and when they achieve full autonomy and technical sharpness. It contributed to
-spinning out [a company](https://www.terega-solutions.fr/en){:rel="nofollow"} from thin air, a feat I cannot stop
+spinning out [a company](https://www.terega-solutions.fr/en) from thin air, a feat I cannot stop
 gushing about years after —although I definitely should!
 
 Finally, I enjoy my time: playing the ukulele, organizing travels, eating out, walking around aimlessly, playing
@@ -47,14 +48,14 @@ now.
 
 And if you're here to learn about my journey, here you go:
 
-- **Cloud and DevOps Architect** at [Kiiro](https://kiiro.fr/){:rel="nofollow"}  
+- **Cloud and DevOps Architect** at [Kiiro](https://kiiro.fr/)  
   Basically the same as the next item on this list, but back to my roots with AWS. And with more ambitious projects of course!
 
-- **Cloud Architect, DevOps & SRE Lead** at [Pyl.Tech](https://pyl.tech/){:rel="nofollow"}  
+- **Cloud Architect, DevOps & SRE Lead** at [Pyl.Tech](https://pyl.tech/)  
   I help our customers better understand the Cloud, the tooling and the piping! I also organize events, write contents
-  on LinkedIn, blog posts and [a public newsletter](https://buttondown.com/pylote){:rel="nofollow"}.
+  on LinkedIn, blog posts and [a public newsletter](https://buttondown.com/pylote).
 
-- **Cloud Architect** at [SOPHiA Genetics](https://www.sophiagenetics.com/){:rel="nofollow"}  
+- **Cloud Architect** at [SOPHiA Genetics](https://www.sophiagenetics.com/)  
   I turbocharged the team that accelerates tech teams; DevOps. By introducing missing practices and a different way of
   working. Commit conventions, release automation, foundational Cloud layers automation, simplifying infrastructure and
   CI/CD, etc. It's not just tech and that's what is refreshing about it!

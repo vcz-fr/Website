@@ -1,0 +1,58 @@
+---
+import Default from "../../../layouts/Default.astro";
+---
+<Default active="unlink" title="Unlink" description="Find where a shortened link leads without opening it: every redirection is listed.">
+    <div class="card">
+
+<h2 id="unlink">Unlink</h2>
+
+<h3 id="the-need">The need</h3>
+
+<p><strong>Unlink</strong> is there for you when you need to find where a shortened link is pointing to without browsing it yourself. It
+will also provide you with a trace of the traversed URLs to reach the final destination and the HTTP status with every
+one.</p>
+
+<p>There are two things to note, however:</p>
+
+<ul>
+<li>Only the first 20 redirections will be reported. This is by itself an outstanding amount;</li>
+<li>Some websites might not behave perfectly. See example below.</li>
+</ul>
+
+<h3 id="how-it-works">How it works</h3>
+
+<p>To <strong>resolve a shortened URL</strong>, input it in the form below, then click on “Resolve”. It will be sent to an environment
+that exists only during the execution of your request. This environment will follow the redirections by sending HEAD
+requests successively, or GET requests to servers that refuse HEAD, until the response is not a redirection anymore or
+too many redirections have been resolved. Each server has 3 seconds to answer.</p>
+
+<p>A link without its protocol, such as <code>bit.ly/3h7oOCe</code>, is taken as <code>https://</code>. Try out this example:
+<code>https://bit.ly/3h7oOCe</code>.</p>
+
+<p>Is considered a redirection a response containing a <code>Location</code> header and which status code is one of the following:</p>
+
+<ul>
+<li>301: Moved Permanently, the classic permanent redirection;</li>
+<li>302: Found, the classic temporary redirection;</li>
+<li>303: See Other, a temporary redirection that switches to a GET request;</li>
+<li>307: Temporary Redirect, the newer temporary redirection which preserves the HTTP method;</li>
+<li>308: Permanent Redirect, the newer permanent redirection which preserves the HTTP method.</li>
+</ul>
+
+<p>If the resolution succeeded a message should appear in the read-only box below. This message lists the traversed URLs and
+their redirection status, from origin to destination. The last item should represent the final destination of the
+shortened URL.</p>
+
+</div>
+
+<div class="card">
+    <p>The URL is required.</p>
+    <form id="form" action="#" novalidate>
+        <input id="url" type="url" name="url" placeholder="URL to resolve" aria-label="URL to resolve" required>
+        <input id="action-send" type="button" value="Resolve">
+    </form>
+    <hr>
+    <textarea id="response" placeholder="Response" aria-label="Result" readonly></textarea>
+</div>
+    <script src="../../../scripts/unlink/script.js"></script>
+</Default>

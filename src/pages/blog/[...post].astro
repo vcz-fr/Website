@@ -1,7 +1,7 @@
 ---
 import Default from "../../layouts/Default.astro";
 import { getPosts, type Post } from "../../lib/blog";
-import { longDate, slugify } from "../../lib/liquid";
+import { longDate, slugify, stripHtml } from "../../lib/liquid";
 
 export async function getStaticPaths() {
     const posts = await getPosts();
@@ -13,13 +13,19 @@ export async function getStaticPaths() {
 }
 const { post, previous, next } = Astro.props as { post: Post; previous?: Post; next?: Post };
 const minutes = post.readingTime;
+// The excerpt's first sentences, cut at a word boundary: search engines show about 160 characters. The "Words of
+// notice" paragraph that opens reposts is the same in many posts, so it is left out.
+const summary = stripHtml(post.excerpt.replace(/^\s*<p><strong>Words of notice:<\/strong>[\s\S]*?<\/p>/, ""))
+    .replace(/\s+/g, " ")
+    .trim();
+const description = summary.length <= 160 ? summary : `${summary.slice(0, 157).replace(/\s+\S*$/, "")}…`;
 ---
-<Default>
+<Default title={post.title} description={description}>
 <div class="card">
     <h1>{post.title}</h1>
 
     <p>
-        Posted on {longDate(post.date)}<br>
+        Posted on <time datetime={post.date.toISOString().slice(0, 10)}>{longDate(post.date)}</time><br>
         Category: 
         {post.categories.map((category) => <a href={`/blog/categories/${slugify(category)}`}>{category}</a>)}<br>
         Tags: <b set:html={[...post.tags].sort().join("</b> ; <b>")} />

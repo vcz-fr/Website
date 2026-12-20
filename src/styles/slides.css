@@ -1,0 +1,1399 @@
+@charset "UTF-8";
+@font-face {
+  font-family: slides;
+  src: url("/assets/font/slides.woff2") format("woff2");
+  font-display: swap;
+}
+/*! normalize.css v2.1.0 | MIT License | git.io/normalize */
+aside,
+section {
+  display: block;
+}
+
+[hidden] {
+  display: none;
+}
+
+html {
+  font-family: sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+a:focus {
+  outline: thin dotted;
+}
+
+a:active,
+a:hover {
+  outline: 0;
+}
+
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+strong {
+  font-weight: bold;
+}
+
+code,
+pre {
+  font-family: monospace, serif;
+  font-size: 1em;
+}
+
+pre {
+  white-space: pre-wrap;
+}
+
+img {
+  border: 0;
+}
+
+svg:not(:root) {
+  overflow: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: 100%;
+  margin: 0;
+}
+
+button,
+input {
+  line-height: normal;
+}
+
+button {
+  text-transform: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[disabled] {
+  cursor: default;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.theme-font-opensans .reveal {
+  font-family: slides, Helvetica, sans-serif;
+  font-size: 30px;
+}
+
+.theme-font-opensans .reveal section {
+  line-height: 1.3;
+}
+
+.theme-font-opensans .reveal h1,
+.theme-font-opensans .reveal h2 {
+  font-family: slides, Helvetica, sans-serif;
+  text-transform: none;
+  line-height: 1.3;
+  font-weight: bold;
+}
+
+/*!
+ * Main styles for Slides
+ *
+ * @author Hakim El Hattab
+ */
+* {
+  box-sizing: border-box;
+}
+
+:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  color: #252525;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+html:before,
+body:before {
+  content: "" !important;
+}
+
+body {
+  overflow-y: scroll;
+}
+
+body > *:not(.reveal) {
+  font-family: "Inter", Helvetica, sans-serif;
+}
+
+html {
+  background-color: #f0f1f2;
+}
+
+.no-transition,
+.no-transition * {
+  transition: none !important;
+  animation-duration: 0s !important;
+}
+
+h1,
+h2 {
+  font-family: "Inter", Helvetica, sans-serif;
+  line-height: 1.3em;
+  font-weight: normal;
+}
+
+h1,
+h2,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 23px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: 500;
+}
+
+p {
+  margin: 1em 0;
+}
+
+a {
+  color: #255c7c;
+  text-decoration: none;
+  outline: 0;
+}
+
+a:hover {
+  color: #4195c6;
+}
+
+a:focus {
+  outline: 1px solid #1baee1;
+}
+
+p a {
+  border-bottom: 1px solid #8fc1de;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.reveal-viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.reveal .sl-block {
+  display: block;
+  position: absolute;
+  z-index: auto;
+  min-width: 1px;
+  min-height: 1px;
+  pointer-events: none;
+}
+
+.reveal .sl-block .sl-block-style {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  outline: 0;
+}
+
+.reveal .sl-block .sl-block-content {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  outline: 0;
+  word-wrap: break-word;
+}
+
+.reveal .sl-block .sl-block-content > :first-child {
+  margin-top: 0;
+}
+
+.reveal .sl-block .sl-block-content > :last-child {
+  margin-bottom: 0;
+}
+
+.reveal .sl-block .sl-block-content[data-has-letter-spacing]:not([data-auto-animate-target]) * {
+  letter-spacing: inherit;
+}
+
+.reveal section:not(.stack):not([data-background-interactive=true]).present .sl-block-content {
+  pointer-events: auto;
+}
+
+.reveal .sl-block-group {
+  width: 1px;
+  height: 1px;
+}
+
+.reveal .sl-block[data-block-type=image] .sl-block-content {
+  overflow: hidden;
+}
+
+.reveal .sl-block[data-block-type=image] .sl-block-content img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.reveal .sl-block[data-block-type=image] a.sl-block-content {
+  color: inherit;
+}
+
+.reveal .sl-block[data-block-type=shape] .sl-block-content {
+  line-height: 0;
+  pointer-events: none !important;
+}
+
+.reveal .sl-block[data-block-type=shape] .sl-block-content svg {
+  vertical-align: top;
+}
+
+.reveal .sl-block[data-block-type=shape] .sl-block-content svg * {
+  pointer-events: auto;
+}
+
+:not(.sl-editor) .sl-block[data-block-type=shape] svg {
+  box-sizing: content-box;
+  padding: 1px;
+  margin: -1px !important;
+}
+
+.reveal .sl-block[data-block-type=code] .sl-block-content pre,
+.reveal .sl-block[data-block-type=code] .sl-block-content code {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.reveal .sl-block[data-block-type=code] .sl-block-content pre {
+  font-size: 0.55em;
+  padding: 0;
+}
+
+.reveal .sl-block[data-block-type=code] .sl-block-content code {
+  white-space: pre;
+  word-wrap: normal;
+}
+
+.sl-block-content[data-code-frame=osx] {
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.sl-block-content[data-code-frame=osx] pre,
+.sl-block-content[data-code-frame=osx] code {
+  border-radius: 6px;
+}
+
+.sl-block-content[data-code-frame=osx] code {
+  padding: 15px;
+}
+
+.sl-block-content[data-code-frame=osx] code:before {
+  content: "";
+  display: block;
+  height: 32px;
+}
+
+.sl-block-content[data-code-frame=osx] pre:after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8%2BCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDYyIDEyIiB3aWR0aD0iNjIiIGhlaWdodD0iMTIiPgoJPGNpcmNsZSBjeD0iNiIgY3k9IjYiIHI9IjYiIGZpbGw9IiNmZjVhNTIiPjwvY2lyY2xlPgoJPGNpcmNsZSBjeD0iMjYiIGN5PSI2IiByPSI2IiBmaWxsPSIjZTZjMDI4Ij48L2NpcmNsZT4KCTxjaXJjbGUgY3g9IjQ2IiBjeT0iNiIgcj0iNiIgZmlsbD0iIzU0YzIyYiI%2BPC9jaXJjbGU%2BCjwvc3ZnPg%3D%3D);
+  background-position: 14px 14px;
+  background-repeat: no-repeat;
+  background-color: inherit;
+}
+
+.reveal .sl-block[data-block-type=table] .sl-block-content {
+  text-align: left;
+}
+
+.reveal .sl-block[data-block-type=table] table {
+  width: 100%;
+  empty-cells: show;
+  table-layout: fixed;
+}
+
+.reveal .sl-block[data-block-type=table] table td,
+.reveal .sl-block[data-block-type=table] table th {
+  padding: 5px;
+  min-width: 40px;
+  border: 1px solid currentColor;
+  vertical-align: top;
+  text-align: inherit;
+  outline: 0;
+  word-break: break-word;
+}
+
+.reveal .sl-block[data-block-type=table] table th:empty:after {
+  content: "-";
+  visibility: hidden;
+}
+
+.reveal .sl-block[data-block-type=line] svg {
+  display: block;
+  vertical-align: top;
+  overflow: visible;
+  transform: scale(0.9999999);
+}
+
+.reveal .sl-block[data-block-type=line] .sl-block-content {
+  pointer-events: none !important;
+}
+
+.reveal .sl-block[data-block-type=line] .line-skeleton {
+  display: none;
+}
+
+.reveal .sl-block[data-block-type=line] svg * {
+  pointer-events: stroke;
+}
+
+.reveal .sl-block[data-block-type=line] .line-start,
+.reveal .sl-block[data-block-type=line] .line-end {
+  pointer-events: all;
+}
+
+.reveal .sl-block[data-block-type=drawing] svg {
+  display: block;
+  vertical-align: top;
+  overflow: visible;
+}
+
+.reveal .sl-block[data-block-type=drawing] .sl-block-content {
+  user-select: none;
+  pointer-events: none !important;
+}
+
+.reveal .sl-block[data-block-type=drawing] svg * {
+  pointer-events: auto;
+}
+
+.reveal div,
+.reveal span,
+.reveal h1,
+.reveal h2,
+.reveal p,
+.reveal blockquote,
+.reveal pre,
+.reveal a,
+.reveal code,
+.reveal em,
+.reveal img,
+.reveal s,
+.reveal strong,
+.reveal u,
+.reveal ol,
+.reveal ul,
+.reveal li,
+.reveal table,
+.reveal tbody,
+.reveal tr,
+.reveal th,
+.reveal td,
+.reveal aside,
+.reveal section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+html.reveal-full-page {
+  width: 100%;
+  height: 100%;
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.reveal-viewport {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  line-height: 1;
+  margin: 0;
+  background-color: #fff;
+  color: #000;
+  --r-controls-spacing: 12px;
+  --r-overlay-header-height: 40px;
+  --r-overlay-margin: 0px;
+  --r-overlay-padding: 6px;
+  --r-overlay-gap: 5px;
+}
+
+@media screen and (max-width: 1024px), (max-height: 768px) {
+  .reveal-viewport {
+    --r-overlay-header-height: 26px;
+  }
+}
+.reveal-viewport:fullscreen {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+}
+
+.reveal .fragment {
+  transition: all 0.2s ease;
+}
+
+.reveal .fragment:not(.custom) {
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+}
+
+.reveal .fragment.visible {
+  opacity: 1;
+  visibility: inherit;
+}
+
+.reveal .fragment.fade-out {
+  opacity: 1;
+  visibility: inherit;
+}
+
+.reveal .fragment.fade-out.visible {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reveal .fragment.semi-fade-out {
+  opacity: 1;
+  visibility: inherit;
+}
+
+.reveal .fragment.semi-fade-out.visible {
+  opacity: 0.5;
+  visibility: inherit;
+}
+
+.reveal .fragment.fade-up {
+  transform: translate(0, 40px);
+}
+
+.reveal .fragment.fade-up.visible {
+  transform: translate(0, 0);
+}
+
+.reveal .fragment.fade-down {
+  transform: translate(0, -40px);
+}
+
+.reveal .fragment.fade-down.visible {
+  transform: translate(0, 0);
+}
+
+.reveal .fragment.current-visible {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reveal .fragment.current-visible.current-fragment {
+  opacity: 1;
+  visibility: inherit;
+}
+
+.reveal .fragment.fade-in-then-semi-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reveal .fragment.fade-in-then-semi-out.visible {
+  opacity: 0.5;
+  visibility: inherit;
+}
+
+.reveal .fragment.fade-in-then-semi-out.current-fragment {
+  opacity: 1;
+  visibility: inherit;
+}
+
+.reveal:after {
+  content: "";
+  font-style: italic;
+}
+
+.reveal a {
+  position: relative;
+}
+.reveal .controls {
+  display: none;
+  position: absolute;
+  top: auto;
+  bottom: var(--r-controls-spacing);
+  right: var(--r-controls-spacing);
+  left: auto;
+  z-index: 11;
+  color: #000;
+  pointer-events: none;
+  font-size: 10px;
+}
+
+.reveal .controls button {
+  position: absolute;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  color: currentColor;
+  transform: scale(0.9999);
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+  pointer-events: auto;
+  font-size: inherit;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.reveal .controls .controls-arrow:after,
+.reveal .controls .controls-arrow:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.6em;
+  height: 0.5em;
+  border-radius: 0.25em;
+  background-color: currentColor;
+  transition: all 0.15s ease, background-color 0.8s ease;
+  transform-origin: 0.2em 50%;
+  will-change: transform;
+}
+
+.reveal .controls .controls-arrow {
+  position: relative;
+  width: 3.6em;
+  height: 3.6em;
+}
+
+.reveal .controls .controls-arrow:before {
+  transform: translateX(0.5em) translateY(1.55em) rotate(45deg);
+}
+
+.reveal .controls .controls-arrow:after {
+  transform: translateX(0.5em) translateY(1.55em) rotate(-45deg);
+}
+
+.reveal .controls .controls-arrow:hover:before {
+  transform: translateX(0.5em) translateY(1.55em) rotate(40deg);
+}
+
+.reveal .controls .controls-arrow:hover:after {
+  transform: translateX(0.5em) translateY(1.55em) rotate(-40deg);
+}
+
+.reveal .controls .controls-arrow:active:before {
+  transform: translateX(0.5em) translateY(1.55em) rotate(36deg);
+}
+
+.reveal .controls .controls-arrow:active:after {
+  transform: translateX(0.5em) translateY(1.55em) rotate(-36deg);
+}
+
+.reveal .controls .navigate-left {
+  right: 6.4em;
+  bottom: 3.2em;
+  transform: translateX(-10px);
+}
+
+.reveal .controls .navigate-right {
+  right: 0;
+  bottom: 3.2em;
+  transform: translateX(10px);
+}
+
+.reveal .controls .navigate-right .controls-arrow {
+  transform: rotate(180deg);
+}
+
+.reveal .controls .navigate-up {
+  right: 3.2em;
+  bottom: 6.4em;
+  transform: translateY(-10px);
+}
+
+.reveal .controls .navigate-up .controls-arrow {
+  transform: rotate(90deg);
+}
+
+.reveal .controls .navigate-down {
+  right: 3.2em;
+  bottom: -1.4em;
+  padding-bottom: 1.4em;
+  transform: translateY(10px);
+}
+
+.reveal .controls .navigate-down .controls-arrow {
+  transform: rotate(-90deg);
+}
+
+.reveal .controls[data-controls-back-arrows=faded] .navigate-up.enabled {
+  opacity: 0.3;
+}
+
+.reveal .controls[data-controls-back-arrows=faded] .navigate-up.enabled:hover {
+  opacity: 1;
+}
+
+.reveal .controls .enabled {
+  visibility: visible;
+  opacity: 0.9;
+  cursor: pointer;
+  transform: none;
+}
+
+.reveal .controls .enabled.fragmented {
+  opacity: 0.5;
+}
+
+.reveal .controls .enabled.fragmented:hover,
+.reveal .controls .enabled:hover {
+  opacity: 1;
+}
+
+.reveal:not(.rtl) .controls[data-controls-back-arrows=faded] .navigate-left.enabled {
+  opacity: 0.3;
+}
+
+.reveal:not(.rtl) .controls[data-controls-back-arrows=faded] .navigate-left.enabled:hover {
+  opacity: 1;
+}
+
+.reveal:not(.has-vertical-slides) .controls .navigate-left {
+  bottom: 1.4em;
+  right: 5.5em;
+}
+
+.reveal:not(.has-vertical-slides) .controls .navigate-right {
+  bottom: 1.4em;
+  right: 0.5em;
+}
+
+.reveal:not(.has-horizontal-slides) .controls .navigate-up {
+  right: 1.4em;
+  bottom: 5em;
+}
+
+.reveal:not(.has-horizontal-slides) .controls .navigate-down {
+  right: 1.4em;
+  bottom: 0.5em;
+}
+
+.reveal.has-light-background .controls {
+  color: #000;
+}
+
+.reveal.no-hover .controls .controls-arrow:active:before,
+.reveal.no-hover .controls .controls-arrow:hover:before {
+  transform: translateX(0.5em) translateY(1.55em) rotate(45deg);
+}
+
+.reveal.no-hover .controls .controls-arrow:active:after,
+.reveal.no-hover .controls .controls-arrow:hover:after {
+  transform: translateX(0.5em) translateY(1.55em) rotate(-45deg);
+}
+
+@media screen and (min-width: 500px) {
+  .reveal-viewport {
+    --r-controls-spacing: 0.8em;
+  }
+}
+.reveal .progress {
+  position: absolute;
+  display: none;
+  height: 3px;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.reveal .progress:after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 10px;
+  width: 100%;
+  top: -10px;
+}
+
+.reveal .progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-color: currentColor;
+  transition: transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+}
+
+.reveal .slide-number {
+  position: absolute;
+  display: block;
+  right: 8px;
+  bottom: 8px;
+  z-index: 31;
+  font-family: Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 5px;
+}
+
+.reveal .slide-number a {
+  color: currentColor;
+}
+
+.reveal .slide-number-delimiter {
+  margin: 0 3px;
+}
+
+.reveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+}
+
+.reveal .slides {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+  text-align: center;
+  perspective: 600px;
+  perspective-origin: 50% 40%;
+}
+
+.reveal .slides > section {
+  perspective: 600px;
+}
+
+.reveal .slides > section,
+.reveal .slides > section > section {
+  display: none;
+  position: absolute;
+  width: 100%;
+  pointer-events: auto;
+  z-index: 10;
+  transform-style: flat;
+  transition: transform-origin 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985), transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985), visibility 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985), opacity 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+}
+
+.reveal .slides > section.stack {
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+  height: 100%;
+}
+
+.reveal .slides > section.present,
+.reveal .slides > section > section.present {
+  display: block;
+  z-index: 11;
+  opacity: 1;
+}
+
+.reveal .slides > section:not(.present),
+.reveal .slides > section > section:not(.present) {
+  pointer-events: none;
+}
+
+.reveal.overview .slides > section,
+.reveal.overview .slides > section > section {
+  pointer-events: auto;
+}
+
+.reveal .slides > section.future,
+.reveal .slides > section.future > section,
+.reveal .slides > section.past,
+.reveal .slides > section.past > section,
+.reveal .slides > section > section.future,
+.reveal .slides > section > section.past {
+  opacity: 0;
+}
+
+.reveal.slide .slides > section:not([data-transition]).past {
+  transform: translate(-150%, 0);
+}
+
+.reveal.slide .slides > section:not([data-transition]).future {
+  transform: translate(150%, 0);
+}
+
+.reveal.slide .slides > section > section:not([data-transition]).past {
+  transform: translate(0, -150%);
+}
+
+.reveal.slide .slides > section > section:not([data-transition]).future {
+  transform: translate(0, 150%);
+}
+
+.reveal .no-transition,
+.reveal .no-transition *,
+.reveal .slides.disable-slide-transitions section {
+  transition: none !important;
+}
+
+.reveal .slides.disable-slide-transitions section {
+  transform: none !important;
+}
+
+.reveal .backgrounds {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  perspective: 600px;
+}
+
+.reveal .slide-background {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background-color: transparent;
+  transition: all 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
+}
+
+.reveal .slide-background-content {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.reveal .slide-background.stack {
+  display: block;
+}
+
+.reveal .slide-background.present {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.reveal[data-background-transition=slide] > .backgrounds .slide-background:not([data-background-transition]) {
+  opacity: 1;
+}
+
+.reveal[data-background-transition=slide] > .backgrounds .slide-background.past:not([data-background-transition]) {
+  transform: translate(-100%, 0);
+}
+
+.reveal[data-background-transition=slide] > .backgrounds .slide-background.future:not([data-background-transition]) {
+  transform: translate(100%, 0);
+}
+
+.reveal[data-background-transition=slide] > .backgrounds .slide-background > .slide-background.past:not([data-background-transition]) {
+  transform: translate(0, -100%);
+}
+
+.reveal[data-background-transition=slide] > .backgrounds .slide-background > .slide-background.future:not([data-background-transition]) {
+  transform: translate(0, 100%);
+}
+
+.reveal.overview {
+  perspective-origin: 50% 50%;
+  perspective: 700px;
+}
+
+.reveal.overview .slides section {
+  height: 100%;
+  top: 0 !important;
+  opacity: 1 !important;
+  overflow: hidden;
+  visibility: visible !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.reveal.overview .slides section.present,
+.reveal.overview .slides section:hover {
+  outline: 10px solid rgba(150, 150, 150, 0.6);
+  outline-offset: 10px;
+}
+
+.reveal.overview .slides section.present {
+  outline: 10px solid var(--r-link-color);
+}
+
+.reveal.overview .slides section .fragment {
+  opacity: 1;
+  transition: none;
+}
+
+.reveal.overview .slides section:after,
+.reveal.overview .slides section:before {
+  display: none !important;
+}
+
+.reveal.overview .slides > section.stack {
+  padding: 0;
+  top: 0 !important;
+  background: 0 0;
+  outline: 0;
+  overflow: visible;
+}
+
+.reveal.overview .backgrounds {
+  perspective: inherit;
+}
+
+.reveal.overview .backgrounds .slide-background {
+  opacity: 1;
+  visibility: visible;
+  outline: 10px solid rgba(150, 150, 150, 0.1);
+  outline-offset: 10px;
+}
+
+.reveal.overview .backgrounds .slide-background.stack {
+  overflow: visible;
+}
+
+.reveal.overview .slides section,
+.reveal.overview-deactivating .slides section {
+  transition: none;
+}
+
+.reveal.overview .backgrounds .slide-background,
+.reveal.overview-deactivating .backgrounds .slide-background {
+  transition: none;
+}
+
+.reveal .jump-to-slide {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 30;
+  font-size: 32px;
+}
+
+.reveal .jump-to-slide-input {
+  background: 0 0;
+  padding: 8px;
+  font-size: inherit;
+  color: currentColor;
+  border: 0;
+}
+
+.reveal .jump-to-slide-input:focus {
+  outline: 0;
+}
+
+.reveal-viewport.loading-scroll-mode {
+  visibility: hidden;
+}
+
+.reveal-viewport.reveal-scroll {
+  margin: 0 auto;
+  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 1;
+  --r-scrollbar-width: 7px;
+  --r-scrollbar-trigger-size: 5px;
+  --r-controls-spacing: 8px;
+}
+
+@media screen and (max-width: 500px) {
+  .reveal-viewport.reveal-scroll {
+    --r-scrollbar-width: 3px;
+    --r-scrollbar-trigger-size: 3px;
+  }
+}
+.reveal-viewport.reveal-scroll .backgrounds,
+.reveal-viewport.reveal-scroll .controls,
+.reveal-viewport.reveal-scroll .progress,
+.reveal-viewport.reveal-scroll .slide-number {
+  display: none !important;
+}
+
+.reveal-viewport.reveal-scroll .pause-overlay {
+  position: fixed;
+}
+
+.reveal-viewport.reveal-scroll .reveal {
+  overflow: visible;
+  touch-action: manipulation;
+}
+
+.reveal-viewport.reveal-scroll .slides {
+  position: static;
+  pointer-events: initial;
+  left: auto;
+  top: auto;
+  width: 100% !important;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  display: block;
+  perspective: none;
+  perspective-origin: 50% 50%;
+}
+
+.reveal-viewport.reveal-scroll .scroll-page {
+  position: relative;
+  width: 100%;
+  height: calc(var(--page-height) + var(--page-scroll-padding));
+  z-index: 1;
+  overflow: visible;
+}
+
+.reveal-viewport.reveal-scroll .scroll-page-sticky {
+  position: sticky;
+  height: var(--page-height);
+  top: 0;
+}
+
+.reveal-viewport.reveal-scroll .scroll-page-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.reveal-viewport.reveal-scroll .scroll-page section {
+  visibility: visible !important;
+  display: block !important;
+  position: absolute !important;
+  width: var(--slide-width) !important;
+  height: var(--slide-height) !important;
+  top: 50% !important;
+  left: 50% !important;
+  opacity: 1 !important;
+  transform: scale(var(--slide-scale)) translate(-50%, -50%) !important;
+  transform-style: flat !important;
+  transform-origin: 0 0 !important;
+}
+
+.reveal-viewport.reveal-scroll .slide-background {
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: auto !important;
+  visibility: visible;
+  opacity: 1;
+  touch-action: manipulation;
+}
+
+.reveal-viewport.reveal-scroll[data-scrollbar=auto] {
+  scrollbar-width: none;
+}
+
+.reveal-viewport.has-light-background,
+.reveal.has-light-background {
+  --r-overlay-element-bg-color: 0, 0, 0;
+  --r-overlay-element-fg-color: 240, 240, 240;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar {
+  position: sticky;
+  top: 50%;
+  z-index: 20;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar.visible,
+.reveal-viewport.reveal-scroll .scrollbar:hover {
+  opacity: 1;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-inner {
+  position: absolute;
+  width: var(--r-scrollbar-width);
+  height: calc(var(--viewport-height) - var(--r-controls-spacing) * 2);
+  right: var(--r-controls-spacing);
+  top: 0;
+  transform: translateY(-50%);
+  border-radius: var(--r-scrollbar-width);
+  z-index: 10;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-playhead {
+  position: absolute;
+  width: var(--r-scrollbar-width);
+  height: var(--r-scrollbar-width);
+  top: 0;
+  left: 0;
+  border-radius: var(--r-scrollbar-width);
+  background-color: rgba(var(--r-overlay-element-bg-color), 1);
+  z-index: 11;
+  transition: background-color 0.2s ease;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide {
+  position: absolute;
+  width: 100%;
+  background-color: rgba(var(--r-overlay-element-bg-color), 0.2);
+  box-shadow: 0 0 0 1px rgba(var(--r-overlay-element-fg-color), 0.1);
+  border-radius: var(--r-scrollbar-width);
+  transition: background-color 0.2s ease;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide:after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  top: 0;
+  left: -50%;
+  background: transparent;
+  z-index: -1;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide.active,
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide:hover {
+  background-color: rgba(var(--r-overlay-element-bg-color), 0.4);
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-trigger {
+  position: absolute;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide.active.has-triggers {
+  background-color: rgba(var(--r-overlay-element-bg-color), 0.4);
+  z-index: 10;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide.active .scrollbar-trigger:after {
+  content: "";
+  position: absolute;
+  width: var(--r-scrollbar-trigger-size);
+  height: var(--r-scrollbar-trigger-size);
+  border-radius: 20px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(var(--r-overlay-element-bg-color), 1);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.4;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide.active .scrollbar-trigger.active:after,
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide.active .scrollbar-trigger.active ~ .scrollbar-trigger:after {
+  opacity: 1;
+}
+
+.reveal-viewport.reveal-scroll .scrollbar .scrollbar-slide.active .scrollbar-trigger ~ .scrollbar-trigger.active:after {
+  transform: translate(calc(var(--r-scrollbar-width) * -2), 0);
+  background-color: rgba(var(--r-overlay-element-bg-color), 1);
+}
+
+.reveal .slides > section,
+.reveal .slides > section > section {
+  height: 100%;
+  font-weight: inherit;
+  padding: 0;
+}
+
+.reveal h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.15em;
+}
+
+.reveal h2 {
+  font-size: 1.9em;
+  margin-bottom: 0.2em;
+}
+
+.reveal p {
+  margin-bottom: 0.25em;
+}
+
+.reveal a {
+  text-decoration: none;
+}
+
+.reveal strong {
+  font-weight: bold;
+}
+
+.reveal em {
+  font-style: italic;
+}
+
+.reveal ol,
+.reveal ul {
+  display: inline-block;
+  margin: 0.25em 0 0.25em 1.5em;
+  text-align: left;
+  max-width: 100%;
+}
+
+.reveal ol:not([type]) {
+  list-style-type: decimal;
+}
+
+.reveal ul {
+  list-style-type: disc;
+}
+
+.reveal ul ul {
+  list-style-type: square;
+}
+
+.reveal ul ul ul {
+  list-style-type: circle;
+}
+
+.reveal ul ul,
+.reveal ol ol {
+  display: block;
+  margin-left: 1.5em;
+}
+
+.reveal blockquote {
+  display: block;
+  margin: 0.25em auto;
+  font-style: italic;
+}
+
+.reveal blockquote:before {
+  content: "“";
+  display: inline-block;
+  padding: 0 0.15em;
+  font-size: 2em;
+  line-height: 1em;
+  height: 1px;
+  vertical-align: top;
+}
+
+.reveal blockquote > :first-child {
+  margin-top: 0;
+  display: inline;
+}
+
+.reveal blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.reveal pre {
+  display: block;
+  position: relative;
+  margin: 0.25em auto;
+  text-align: left;
+  font-family: Courier, monospace;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.reveal code {
+  font-family: Courier, monospace;
+}
+
+.reveal pre code {
+  display: block;
+  padding: 5px;
+  overflow: auto;
+  word-wrap: normal;
+}
+
+.reveal table {
+  margin: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.reveal table th {
+  font-weight: bold;
+}
+
+.reveal table th,
+.reveal table td {
+  text-align: left;
+  padding: 0.2em 0.5em 0.2em 0.5em;
+  border-bottom: 1px solid;
+}
+
+.reveal table tr:last-child td {
+  border-bottom: none;
+}
+
+.reveal.overview .slides .fragment {
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.reveal .pause-overlay {
+  display: none;
+}

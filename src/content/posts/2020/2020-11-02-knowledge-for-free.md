@@ -68,7 +68,7 @@ So then, choosing a third-party platform for your own content is a good thing if
 
 ## Some advice
 
-Please choose formats and technologies that are standards, semantic, easy to read even if not parsed. Writing [Pug](https://github.com/pugjs/pug){:rel="nofollow"}
+Please choose formats and technologies that are standards, semantic, easy to read even if not parsed. Writing [Pug](https://github.com/pugjs/pug)
 templates or HTML/CSS/JS is cool and allows you to reach higher editorial quality but Markdown or even plain text may sometimes
 be just enough to communicate your ideas.
 
@@ -83,8 +83,6 @@ it. Regularly pouring hours into a complete collection of written works is not f
 you onboard to shape their future, others may hire you or invite you to special events. You may also receive
 recommendations! There is a bit of survivor bias here but in every case, you will leave a mark and that is always a net
 gain for Humanity.
-
-## Footnotes
 
 [^1]: Free, at least at the time of writing.  
 [^2]: FaaS is the acronym for "Function as a Service". Basically a very lightweight compute layer for which you do not have to manage physical infrastructure, OS or runtimes.

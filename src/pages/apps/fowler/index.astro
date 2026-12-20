@@ -1,0 +1,39 @@
+---
+import Default from "../../../layouts/Default.astro";
+---
+<Default active="fowler" title="Fowler" description="Encrypt and decrypt messages with a shared key, entirely in your browser.">
+    <div class="card">
+
+<h2 id="fowler">Fowler</h2>
+
+<h3 id="the-need">The need</h3>
+
+<p><strong>Fowler</strong> is an encryption and decryption tool using Web cryptography technologies.</p>
+
+<p>It is not recommended using this tool for sensitive matters, even though it will run in your environment, even offline.
+The encryption and decryption algorithms are public, which means that anyone with sufficient computing power and time
+can decrypt your messages.</p>
+
+<h3 id="how-it-works">How it works</h3>
+
+<p>To <strong>encrypt a message</strong>, input your encryption key and your text in the form below, then click on “Encrypt”. The key
+and the message will be locally encrypted. The message will be returned on the read-only box below. Clicking that box
+will automatically select the text for you. Make sure your recipient receives <strong>both the key and the encrypted
+message</strong>. Separately if possible.</p>
+
+<p>To <strong>decrypt a message</strong>, input the encrypted text and the decryption key that have been sent to you by the sender, then
+click on “Decrypt”. The key and the encrypted message locally decrypted. The message will be returned on the read-only
+box below. Clicking that box will automatically select the text for you, even though this should not matter.</p>
+
+</div>
+
+<div class="card">
+    <p>Both fields are required.</p>
+    <input id="key" type="text" placeholder="Encryption key" aria-label="Key" required>
+    <textarea id="message" placeholder="Type your message here" aria-label="Message" required></textarea>
+    <input id="action-enc" type="button" value="Encrypt!">
+    <input id="action-dec" type="button" value="Decrypt!">
+    <textarea id="response" placeholder="The response will be displayed here" aria-label="Result" readonly></textarea>
+</div>
+    <script src="../../../scripts/fowler/script.js"></script>
+</Default>

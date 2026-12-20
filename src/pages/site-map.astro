@@ -1,0 +1,38 @@
+---
+import Default from "../layouts/Default.astro";
+import { getCategories } from "../lib/blog";
+import { navigation } from "../lib/data";
+import { slugify } from "../lib/liquid";
+
+// Every page of the site, built from the same data as the menus so it never drifts from them (Opquast rule 171)
+const pages = navigation.home.filter((item) => item.name !== "blog" && item.name !== "apps");
+const apps = navigation.apps.filter((item) => item.name !== "index");
+const categories = [...(await getCategories()).entries()];
+---
+<Default title="Site map" description="Every page of the site: the main pages, the apps and every blog article by category.">
+<div class="card">
+    <h1>Site map</h1>
+    <ul>
+        {pages.map((item) => <li><a href={item.url}>{item.text}</a></li>)}
+        <li>
+            <a href="/apps">Apps</a>
+            <ul>
+                {apps.map((item) => <li><a href={item.url}>{item.text}</a></li>)}
+            </ul>
+        </li>
+        <li>
+            <a href="/blog">Blog</a>, <a href="/blog/all">all posts</a>
+            <ul>
+                {categories.map(([name, posts]) => (
+                    <li>
+                        <a href={`/blog/categories/${slugify(name)}`}>{name}</a>
+                        <ul>
+                            {posts.map((post) => <li><a href={post.url}>{post.title}</a></li>)}
+                        </ul>
+                    </li>
+                ))}
+            </ul>
+        </li>
+    </ul>
+</div>
+</Default>

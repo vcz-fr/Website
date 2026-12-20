@@ -1,31 +1,52 @@
 ---
 import "../styles/global.css";
 import Navigation from "../components/Navigation.astro";
-import Title from "../components/Title.astro";
 import type { Section } from "../lib/data";
 
 interface Props {
     /** Menu entry to highlight; Markdown pages pass it through front matter */
     active?: string;
-    frontmatter?: { active?: string };
+    /** Page title, shown before the site name; the home page has none */
+    title?: string;
+    /** Summary of the page for search engines and link previews */
+    description?: string;
+    frontmatter?: { active?: string; title?: string; description?: string };
 }
-const active = Astro.props.active ?? Astro.props.frontmatter?.active;
+const SITE_TITLE = "Vincenzo Scalzi - Web Performance Addict && Engineer";
+const { frontmatter } = Astro.props;
+const active = Astro.props.active ?? frontmatter?.active;
+const title = Astro.props.title ?? frontmatter?.title;
+const description = Astro.props.description ?? frontmatter?.description;
 const path = Astro.url.pathname;
+// The address Cloudflare Pages answers with: it redirects `page.html` to `page`, and folders keep their slash
+const canonical = path === "/404.html" ? undefined : new URL(path.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site);
 const section: Section = path.startsWith("/apps") ? "apps" : path.startsWith("/blog") ? "blog" : "home";
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
-    <title>Vincenzo Scalzi - Web Performance Addict && Engineer</title>
+    <title>{title ? `${title} - Vincenzo Scalzi` : SITE_TITLE}</title>
+    {description && <meta name="description" content={description}/>}
     <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <link rel="icon" href="/favicon.ico" type="image/png" sizes="18x18"/>
     <link rel="preload" href="/assets/font/text.woff2" as="font" type="font/woff2" crossorigin/>
-    <link rel="canonical" href="https://vcz.fr"/>
+    {canonical && <link rel="canonical" href={canonical.href}/>}
     <link type="application/atom+xml" rel="alternate" href="https://vcz.fr/feed.xml" />
 </head>
 <body>
     <div id="menu">
-        <Title />
+        <div class="card text-center">
+            <div id="logo">
+                <div class="x"></div>
+                <div class="c"></div>
+                <div class="b"></div>
+                <div class="g"></div>
+                <div class="y"></div>
+            </div>
+            <h1><span class="purple">V</span>in<span class="purple">c</span>en<span class="purple">z</span>o <b>Scalzi</b></h1>
+            <p>Web Addict &amp;&amp; Engineer</p>
+        </div>
         <Navigation section={section} active={active} />
     </div>
     <div id="content">

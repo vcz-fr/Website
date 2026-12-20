@@ -1,0 +1,49 @@
+---
+// The slide decks, exported from Slides.com: each deck's markup is src/slides/<deck>.html, served at /slides/<deck>/
+// Importing the stylesheet lets Vite minify it and inline it into each deck, like the rest of the site's CSS
+import "../../../styles/slides.css";
+
+export function getStaticPaths() {
+    const decks = import.meta.glob<string>("/src/slides/*.html", { query: "?raw", import: "default", eager: true });
+    const titles: Record<string, string> = {
+        "aws-intro": "Introducing the Cloud with AWS",
+        "azure-china": "First steps with Azure China",
+        faas: "Building FaaS apps... FaaSt!",
+        "kubernetes-2of2": "Your app on Kubernetes - 2 of 2",
+        "load-testing": "On Load testing",
+        "reimagine-on-aws": "Reimagine an app on AWS",
+    };
+    return Object.entries(decks).map(([file, html]) => {
+        const deck = file.slice("/src/slides/".length, -".html".length);
+        return { params: { deck }, props: { title: titles[deck], html } };
+    });
+}
+
+const { title, html } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{title} | Slides archive | Vincenzo Scalzi - Web Performance Addict && Engineer</title>
+</head>
+<body>
+    <Fragment set:html={html} />
+    <script is:inline src="/assets/js/reveal.js"></script>
+    <!-- Kept byte for byte: public/_headers allows this script by its hash -->
+    <script is:inline>
+        Reveal.initialize({
+            hash: true,
+            width: 1280,
+            height: 720,
+            transition: "slide",
+            backgroundTransition: "slide",
+            center: false,
+            controlsTutorial: false,
+            slideNumber: true,
+            help: false
+        });
+    </script>
+</body>
+</html>
