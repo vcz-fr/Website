@@ -4,6 +4,7 @@
 # Root files
 !/.gitignore
 !/README.md
+!/CLAUDE.md
 !/package.json
 !/package-lock.json
 !/astro.config.mjs
